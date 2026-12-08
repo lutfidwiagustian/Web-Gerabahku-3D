@@ -1,206 +1,1995 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gerabah Sendang – Kasongan, Bantul</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<!-- Three.js r128 CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 :root{
-  --bg:#E4E2DC;--surface:#F2F1ED;--ink:#25211E;--muted:#5B5650;--glaze:#2F5D4C;--on-glaze:#fff;
-  --clay:#B5623F;--smoke:#3B3633;--celadon:#9DB8A6;--ash:#D6D2C7;--iron:#6E4B3A;
-  --k:7px;
-  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:Literata,Georgia,serif;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#E4E2DC;
+  --surface:#F2F1ED;
+  --elevated:#FAF9F6;
+  --ink:#25211E;
+  --muted:#5B5650;
+  --border:rgba(37,33,30,0.16);
+  --border-strong:rgba(37,33,30,0.34);
+  --glaze:#2F5D4C;
+  --on-glaze:#FFFFFF;
+  --clay:#B5623F;
+  --smoke:#3B3633;
+  --celadon:#9DB8A6;
+  --ash:#D6D2C7;
+  --iron:#6E4B3A;
+  --stage-bg:#DCD8CE;
+  --k:6.2px;
+  --radius:14px;
+  --radius-sm:9px;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Literata",Georgia,serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#1C1A18;--surface:#262321;--ink:#ECE9E2;--muted:#A8A299;--glaze:#8DB8A5;--on-glaze:#14201a;--smoke:#4a4440;
-}}
-:root[data-theme="dark"]{--bg:#1C1A18;--surface:#262321;--ink:#ECE9E2;--muted:#A8A299;--glaze:#8DB8A5;--on-glaze:#14201a;--smoke:#4a4440}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{
+  --bg:#181614;
+  --surface:#23201E;
+  --elevated:#2B2724;
+  --ink:#ECE9E2;
+  --muted:#A8A299;
+  --border:rgba(236,233,226,0.14);
+  --border-strong:rgba(236,233,226,0.3);
+  --glaze:#8DB8A5;
+  --on-glaze:#14201A;
+  --smoke:#4A4440;
+  --stage-bg:#1D1A18;
+}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
-h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;letter-spacing:-.02em}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--glaze);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
-header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
-.brand{font:700 1.25rem var(--head);letter-spacing:-.02em}
-.cartbtn{background:none;border:2px solid var(--ink);padding:.45rem 1rem;font:500 1rem var(--head)}
-.cartbtn b{display:inline-block;min-width:1.4em;margin-left:.4rem;background:var(--ink);color:var(--bg);text-align:center}
-.intro{padding:clamp(2rem,6vw,4.5rem) 0 1.5rem;max-width:46rem}
-h1{font-size:clamp(2.4rem,7vw,4.8rem);font-weight:700}
-.intro p{max-width:34rem;color:var(--muted);margin:1.25rem 0 0}
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0}
-.chip{background:none;border:2px solid var(--ink);padding:.25rem .9rem;font:500 .95rem var(--head)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.shelfnote{color:var(--muted);font-size:.9rem;margin:2.5rem 0 .5rem}
-.shelfscroll{overflow-x:auto;padding-bottom:.5rem}
-.shelf{display:flex;align-items:flex-end;gap:clamp(1rem,3vw,2.5rem);min-width:max-content;padding:0 1rem;border-bottom:6px solid var(--ink);min-height:120px}
-.slot{background:none;border:0;padding:0 0 1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;position:relative}
-.slot svg{display:block;width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));overflow:visible;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*90ms)}
-.slot span{font:500 .9rem var(--head);max-width:8rem;text-align:center;line-height:1.2}
-.slot[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
-.slot[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--glaze)}
-@keyframes rise{from{transform:translateY(40px) scaleY(.85);opacity:0}}
-.detail{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;padding:2.5rem 0 3.5rem;align-items:start}
-.detail h2{font-size:clamp(1.8rem,4vw,2.8rem)}
-.detail p{margin:1rem 0 0;max-width:36rem}
-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.25rem}
-dt{color:var(--muted)}dd{margin:0}
-.price{font:700 2rem var(--head);margin:1.25rem 0 1rem}
-.add{width:100%;background:var(--glaze);color:var(--on-glaze);border:0;padding:.9rem 1.25rem;font:700 1.05rem var(--head)}
-.about{background:var(--surface);padding:3rem 0}
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-.about h2{font-size:clamp(1.6rem,3.5vw,2.3rem)}
-.about ol{margin:0;padding-left:1.3rem}.about li{margin:0 0 .8rem}
-.about p{margin:1rem 0 0}
-footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
-/* keranjang */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(26rem,100%);background:var(--surface);transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(1.25rem + env(safe-area-inset-top,0px)) 1.25rem calc(1.25rem + env(safe-area-inset-bottom,0px));overflow-y:auto;border-left:2px solid var(--ink)}
-body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
-.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
-.dhead h2{font-size:1.6rem}
-.x{background:none;border:2px solid var(--ink);width:2.4rem;height:2.4rem;font-size:1.2rem;line-height:1}
-.line{display:grid;grid-template-columns:1fr auto;gap:.2rem .75rem;padding:.8rem 0;border-top:1px solid var(--muted)}
-.line strong{font-family:var(--head)}
-.qty{display:flex;align-items:center;gap:.5rem}
-.qty button{background:none;border:2px solid var(--ink);width:1.9rem;height:1.9rem;line-height:1}
-.empty{color:var(--muted)}
-.total{display:flex;justify-content:space-between;font:700 1.25rem var(--head);padding:1rem 0;border-top:2px solid var(--ink);margin-top:auto}
-form{display:grid;gap:.7rem}
-label{font:500 .9rem var(--head)}
-input,textarea{width:100%;font:inherit;padding:.6rem .7rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:0}
-.hint{font-size:.85rem;color:var(--muted);margin:.3rem 0 0}
-@media (max-width:760px){:root{--k:5px}.detail,.about .wrap{grid-template-columns:1fr;gap:1.5rem}}
-@media (prefers-reduced-motion:reduce){.slot svg{animation:none}.drawer,.scrim{transition:none}}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1.02rem/1.65 var(--body);
+  transition:background-color .25s ease,color .25s ease;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.08;margin:0;letter-spacing:-.02em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--glaze);outline-offset:3px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,3.5vw,2.5rem)}
+
+/* ================= HEADER ================= */
+header{
+  position:sticky;top:0;z-index:40;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 0;gap:1rem;
+}
+.brand-group{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.brand{
+  font:700 1.25rem var(--head);letter-spacing:-.025em;
+  display:flex;align-items:center;gap:.55rem;
+}
+.brand-mark{
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#D48462,var(--clay) 65%,#7E3D22);
+  border:1.5px solid var(--border-strong);
+  display:inline-block;flex-shrink:0;
+}
+.brand-sub{font:500 .8rem var(--head);color:var(--muted);letter-spacing:.03em}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+.icon-btn{
+  background:var(--surface);border:1.5px solid var(--border-strong);
+  border-radius:var(--radius-sm);padding:.48rem .72rem;
+  font:600 .85rem var(--head);display:inline-flex;align-items:center;gap:.4rem;
+  transition:background .18s,border-color .18s,transform .15s;
+}
+.icon-btn:hover{background:var(--elevated);border-color:var(--ink)}
+.cartbtn{
+  background:var(--ink);color:var(--bg);border:1.5px solid var(--ink);
+  border-radius:var(--radius-sm);padding:.48rem .95rem;
+  font:600 .9rem var(--head);display:inline-flex;align-items:center;gap:.5rem;
+  transition:opacity .18s,transform .15s;
+}
+.cartbtn:hover{opacity:.92}
+.cartbtn b{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:1.45em;height:1.45em;padding:0 .3em;border-radius:999px;
+  background:var(--glaze);color:var(--on-glaze);font-size:.82rem;
+}
+
+/* ================= INTRO & FILTERS ================= */
+.intro{
+  padding:clamp(1.75rem,4vw,3.2rem) 0 1.4rem;
+  display:grid;grid-template-columns:1.25fr .75fr;gap:1.5rem 2.5rem;align-items:end;
+}
+.eyebrow{
+  font:600 .78rem var(--head);text-transform:uppercase;letter-spacing:.14em;
+  color:var(--glaze);margin-bottom:.65rem;display:inline-flex;align-items:center;gap:.45rem;
+}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--glaze)}
+h1{font-size:clamp(2.1rem,4.8vw,3.6rem);font-weight:700;max-width:16ch}
+.intro-copy p{color:var(--muted);margin:.9rem 0 0;max-width:44ch;font-size:1rem}
+.filters-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:.65rem}
+.filter-label{font:600 .76rem var(--head);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:flex-end}
+.chip{
+  background:var(--surface);border:1.5px solid var(--border-strong);
+  border-radius:999px;padding:.38rem .95rem;font:600 .88rem var(--head);
+  transition:all .18s ease;
+}
+.chip:hover{border-color:var(--ink);background:var(--elevated)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ================= MAIN 3D GALLERY STAGE + DETAIL GRID ================= */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(0,.92fr);
+  gap:clamp(1.25rem,2.5vw,2.2rem);
+  align-items:stretch;
+  margin-bottom:2rem;
+}
+
+/* 3D Stage Card */
+.stage-card{
+  position:relative;
+  background:var(--stage-bg);
+  border:1.5px solid var(--border-strong);
+  border-radius:var(--radius);
+  overflow:hidden;
+  min-height:470px;
+  display:flex;flex-direction:column;
+  box-shadow:0 18px 40px -24px rgba(0,0,0,0.28);
+}
+.stage-viewport{
+  position:relative;flex:1;width:100%;min-height:420px;
+  cursor:grab;user-select:none;touch-action:pan-y;
+}
+.stage-viewport:active{cursor:grabbing}
+#pottery-canvas{display:block;width:100%;height:100%}
+
+/* Top HUD Overlay inside 3D Stage */
+.stage-hud-top{
+  position:absolute;top:.85rem;left:.85rem;right:.85rem;z-index:10;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;
+  pointer-events:none;flex-wrap:wrap;
+}
+.hud-group{
+  display:inline-flex;align-items:center;gap:.25rem;
+  background:color-mix(in srgb,var(--elevated) 84%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--border-strong);
+  border-radius:999px;padding:.24rem;
+  pointer-events:auto;
+  box-shadow:0 4px 14px -4px rgba(0,0,0,0.14);
+}
+.hud-btn{
+  background:transparent;border:0;border-radius:999px;
+  padding:.34rem .78rem;font:600 .78rem var(--head);
+  color:var(--muted);transition:all .18s;white-space:nowrap;
+}
+.hud-btn:hover{color:var(--ink)}
+.hud-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* Bottom HUD Overlay inside 3D Stage */
+.stage-hud-bottom{
+  position:absolute;bottom:.85rem;left:.85rem;right:.85rem;z-index:10;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:.6rem;
+  pointer-events:none;flex-wrap:wrap;
+}
+.stage-hint{
+  font:500 .74rem var(--head);color:var(--muted);
+  background:color-mix(in srgb,var(--elevated) 80%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:999px;
+  padding:.3rem .75rem;pointer-events:auto;
+}
+.zoom-btn{
+  background:transparent;border:0;width:28px;height:28px;border-radius:50%;
+  font:700 .95rem var(--head);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.zoom-btn:hover{background:var(--border)}
+
+/* 3D Projected Dimension Labels */
+.dim-overlay{
+  position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden;
+}
+.dim-tag{
+  position:absolute;transform:translate(-50%,-50%);
+  background:color-mix(in srgb,var(--ink) 88%,transparent);
+  color:var(--bg);
+  font:600 .72rem var(--head);letter-spacing:.03em;
+  padding:.2rem .52rem;border-radius:6px;white-space:nowrap;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  opacity:0;transition:opacity .2s ease;
+}
+.dim-tag.visible{opacity:1}
+
+/* Product Detail Panel */
+.detail-card{
+  background:var(--elevated);
+  border:1.5px solid var(--border-strong);
+  border-radius:var(--radius);
+  padding:clamp(1.35rem,2.6vw,2rem);
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 14px 32px -22px rgba(0,0,0,0.2);
+}
+.detail-meta-top{
+  display:flex;justify-content:space-between;align-items:center;gap:.75rem;
+  margin-bottom:.85rem;
+}
+.cat-badge{
+  font:600 .74rem var(--head);text-transform:uppercase;letter-spacing:.1em;
+  color:var(--glaze);background:color-mix(in srgb,var(--glaze) 12%,transparent);
+  padding:.25rem .65rem;border-radius:999px;
+}
+.nav-arrows{display:flex;gap:.35rem}
+.arrow-btn{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--surface);border:1.5px solid var(--border-strong);
+  font:700 .9rem var(--head);display:inline-flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.arrow-btn:hover{border-color:var(--ink);background:var(--bg)}
+.detail-card h2{font-size:clamp(1.75rem,3vw,2.35rem);font-weight:700}
+.detail-desc{margin:.85rem 0 1.35rem;color:var(--muted);font-size:.98rem;line-height:1.68}
+.spec-list{
+  margin:0;padding:1rem 0;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:auto 1fr;gap:.55rem 1.25rem;
+  font-size:.92rem;
+}
+.spec-list dt{color:var(--muted);font:600 .84rem var(--head);text-transform:uppercase;letter-spacing:.05em;align-self:center}
+.spec-list dd{margin:0;display:flex;align-items:center;gap:.5rem;font-weight:500}
+.swatch{
+  width:14px;height:14px;border-radius:50%;
+  border:1.5px solid var(--border-strong);display:inline-block;flex-shrink:0;
+}
+.price-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin:1.35rem 0 1rem;
+}
+.price{font:700 2rem var(--head);letter-spacing:-.02em}
+.price-note{font:500 .78rem var(--head);color:var(--muted)}
+.add-btn{
+  width:100%;background:var(--glaze);color:var(--on-glaze);
+  border:0;border-radius:var(--radius-sm);
+  padding:.95rem 1.25rem;font:700 1rem var(--head);
+  transition:filter .18s,transform .12s;
+  box-shadow:0 8px 20px -8px color-mix(in srgb,var(--glaze) 65%,transparent);
+}
+.add-btn:hover{filter:brightness(1.06)}
+.add-btn:active{transform:translateY(1px)}
+
+/* ================= PROPORTIONAL SHELF BAR ================= */
+.shelf-section{margin:1.25rem 0 3.2rem}
+.shelf-header{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  margin-bottom:.75rem;
+}
+.shelfnote{color:var(--muted);font-size:.9rem;margin:0}
+.shelf-kbd{font:500 .76rem var(--head);color:var(--muted)}
+.shelfscroll{
+  overflow-x:auto;padding-bottom:.65rem;
+  scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;
+}
+.shelf{
+  display:flex;align-items:flex-end;
+  gap:clamp(1rem,2.6vw,2.2rem);
+  min-width:max-content;
+  padding:1.25rem 1.25rem 0;
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-bottom:6px solid var(--ink);
+  border-radius:var(--radius) var(--radius) 4px 4px;
+  min-height:130px;
+}
+.slot{
+  background:none;border:0;padding:0 .35rem .95rem;
+  display:flex;flex-direction:column;align-items:center;gap:.55rem;
+  position:relative;transition:transform .2s ease;
+}
+.slot:hover{transform:translateY(-4px)}
+.slot svg{
+  display:block;
+  width:calc(var(--w)*var(--k));
+  height:calc(var(--h)*var(--k));
+  overflow:visible;transform-origin:bottom;
+  animation:rise .6s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay:calc(var(--i)*60ms);
+}
+.slot span{
+  font:600 .84rem var(--head);max-width:7.5rem;text-align:center;line-height:1.2;
+  color:var(--muted);transition:color .18s;
+}
+.slot[aria-pressed="true"] span{color:var(--ink);text-decoration:underline;text-decoration-thickness:2.5px;text-underline-offset:4px}
+.slot[aria-pressed="true"]::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--glaze);
+}
+@keyframes rise{from{transform:translateY(26px) scaleY(.88);opacity:0}}
+
+/* ================= PROCESS & ABOUT SECTION ================= */
+.about{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:clamp(2.5rem,5vw,4rem) 0;
+}
+.process-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin-bottom:2.75rem;padding-bottom:2.25rem;
+  border-bottom:1px solid var(--border);
+}
+.step-card{
+  background:var(--elevated);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:1.1rem 1.2rem;
+}
+.step-num{font:700 .78rem var(--head);color:var(--glaze);letter-spacing:.08em;display:block;margin-bottom:.35rem}
+.step-title{font:700 1.02rem var(--head);margin:0 0 .25rem}
+.step-sub{font-size:.86rem;color:var(--muted);margin:0;line-height:1.45}
+
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.75rem,4vw,3.5rem)}
+.about h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:1rem}
+.about ol{margin:0;padding-left:1.3rem}
+.about li{margin:0 0 .75rem;color:var(--ink)}
+.about p{margin:0;color:var(--muted);max-width:52ch}
+
+footer{padding:2rem 0 2.75rem;color:var(--muted);font-size:.92rem}
+
+/* ================= CART DRAWER ================= */
+.scrim{
+  position:fixed;inset:0;background:rgba(0,0,0,.48);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:60;
+}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(27rem,100%);
+  background:var(--elevated);
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.16,1,.3,1);
+  display:flex;flex-direction:column;z-index:70;
+  padding:calc(1.25rem + env(safe-area-inset-top,0px)) 1.4rem calc(1.25rem + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;border-left:1.5px solid var(--border-strong);
+  box-shadow:-16px 0 40px rgba(0,0,0,.22);
+}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--border)}
+.dhead h2{font-size:1.5rem}
+.x{
+  background:var(--surface);border:1.5px solid var(--border-strong);border-radius:8px;
+  width:2.3rem;height:2.3rem;font-size:1.25rem;line-height:1;
+}
+.x:hover{border-color:var(--ink)}
+.line{
+  display:grid;grid-template-columns:1fr auto;gap:.25rem .75rem;
+  padding:.85rem 0;border-bottom:1px solid var(--border);
+}
+.line strong{font-family:var(--head);font-size:.98rem}
+.qty{display:flex;align-items:center;gap:.45rem;margin-top:.25rem}
+.qty button{
+  background:var(--surface);border:1.5px solid var(--border-strong);border-radius:6px;
+  width:1.85rem;height:1.85rem;line-height:1;font-weight:700;
+}
+.qty button:hover{border-color:var(--ink)}
+.empty{color:var(--muted);padding:1.5rem 0}
+.total{
+  display:flex;justify-content:space-between;font:700 1.25rem var(--head);
+  padding:1rem 0;border-top:2px solid var(--ink);margin-top:auto;
+}
+form{display:grid;gap:.75rem}
+label{font:600 .86rem var(--head);display:block;margin-bottom:.25rem}
+input,textarea{
+  width:100%;padding:.65rem .78rem;
+  background:var(--bg);color:var(--ink);
+  border:1.5px solid var(--border-strong);border-radius:8px;
+}
+input:focus,textarea:focus{border-color:var(--glaze);outline:none}
+.hint{font-size:.82rem;color:var(--muted);margin:.2rem 0 0}
+
+/* ================= TOAST NOTIFICATION ================= */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translate(-50%,16px);
+  background:var(--ink);color:var(--bg);
+  font:600 .86rem var(--head);padding:.65rem 1.15rem;border-radius:999px;
+  box-shadow:0 12px 28px rgba(0,0,0,0.28);
+  opacity:0;pointer-events:none;z-index:80;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:960px){
+  .intro{grid-template-columns:1fr;gap:1.1rem}
+  .filters-wrap{align-items:flex-start}
+  .filters{justify-content:flex-start}
+  .gallery-grid{grid-template-columns:1fr}
+  .stage-card{min-height:400px}
+  .stage-viewport{min-height:360px}
+  .process-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  :root{--k:4.6px}
+  .brand-sub,.shelf-kbd{display:none}
+  .about-cols{grid-template-columns:1fr}
+  .process-strip{grid-template-columns:1fr}
+  .stage-card{min-height:360px}
+  .stage-viewport{min-height:330px}
+}
+@media (prefers-reduced-motion:reduce){
+  .slot svg{animation:none}
+  .drawer,.scrim,.toast{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">Gerabah Sendang</div>
-    <button class="cartbtn" id="openCart" aria-label="Buka keranjang">Keranjang<b id="count">0</b></button>
-  </header>
 
+<header>
+  <div class="wrap header-inner">
+    <div class="brand-group">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Gerabah Sendang</div>
+      <span class="brand-sub">Kasongan · Bantul</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Ubah tema terang atau gelap">
+        <span id="themeIcon" aria-hidden="true">◐</span>
+        <span id="themeLabel">Gelap</span>
+      </button>
+      <button class="cartbtn" id="openCart" type="button" aria-label="Buka keranjang">
+        Keranjang <b id="count">0</b>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Intro & Filters -->
   <section class="intro">
-    <h1>Gerabah buatan tangan dari Kasongan, Bantul</h1>
-    <p>Dibentuk di putaran, dijemur tiga hari, lalu dibakar di tungku kayu. Setiap barang dikirim dalam peti kayu berisi jerami.</p>
-    <div class="filters" role="group" aria-label="Filter menurut fungsi" id="filters"></div>
+    <div class="intro-copy">
+      <span class="eyebrow">Dusun Kajen · Kasongan · Bantul</span>
+      <h1>Gerabah buatan tangan dari Kasongan, Bantul</h1>
+      <p>Dibentuk di putaran, dijemur tiga hari, lalu dibakar di tungku kayu. Setiap barang dikirim dalam peti kayu berisi jerami.</p>
+    </div>
+    <div class="filters-wrap">
+      <span class="filter-label">Filter menurut fungsi</span>
+      <div class="filters" role="group" aria-label="Filter menurut fungsi" id="filters"></div>
+    </div>
   </section>
 
-  <p class="shelfnote">Tinggi tiap gerabah di rak sesuai ukuran aslinya. Pilih satu untuk melihat detailnya.</p>
-  <div class="shelfscroll"><div class="shelf" id="shelf"></div></div>
+  <!-- Main 3D Gallery Stage + Product Detail Panel -->
+  <section class="gallery-grid" aria-label="Galeri 3D dan detail gerabah">
+    <div class="stage-card">
+      <!-- Top HUD: Mode Switch & Lighting Presets -->
+      <div class="stage-hud-top">
+        <div class="hud-group" role="group" aria-label="Mode tampilan 3D">
+          <button class="hud-btn" id="modeInspect" type="button" aria-pressed="true">Inspeksi 3D</button>
+          <button class="hud-btn" id="modeShelf" type="button" aria-pressed="false">Rak Skala Asli 3D</button>
+        </div>
+        <div class="hud-group" role="group" aria-label="Pencahayaan studio">
+          <button class="hud-btn" data-light="pagi" type="button" aria-pressed="true">Cahaya Pagi</button>
+          <button class="hud-btn" data-light="sore" type="button" aria-pressed="false">Tungku Sore</button>
+          <button class="hud-btn" data-light="galeri" type="button" aria-pressed="false">Galeri</button>
+        </div>
+      </div>
 
-  <section class="detail" id="detail" aria-live="polite"></section>
-</div>
+      <!-- 3D WebGL Viewport -->
+      <div class="stage-viewport" id="stageViewport">
+        <canvas id="pottery-canvas"></canvas>
+        <div class="dim-overlay" id="dimOverlay" aria-hidden="true">
+          <div class="dim-tag" id="dimHeightTag">T 27 cm</div>
+          <div class="dim-tag" id="dimWidthTag">Ø 18 cm</div>
+        </div>
+      </div>
+      <!-- Bottom HUD: Hint, Lid Toggle, Dimension Toggle, Auto-Rotate, Zoom -->
+      <div class="stage-hud-bottom">
+        <span class="stage-hint" id="stageHint">Geser untuk memutar · Gulir untuk zoom</span>
+        <div class="hud-group">
+          <button class="hud-btn" id="toggleLid" type="button" aria-pressed="false" style="display:none">Buka Tutup</button>
+          <button class="hud-btn" id="toggleDims" type="button" aria-pressed="true">Garis Ukuran (cm)</button>
+          <button class="hud-btn" id="toggleSpin" type="button" aria-pressed="true">Putar Otomatis</button>
+          <button class="zoom-btn" id="zoomOut" type="button" aria-label="Perkecil tampilan">−</button>
+          <button class="zoom-btn" id="zoomIn" type="button" aria-label="Perbesar tampilan">+</button>
+        </div>
+      </div>
+    </div>
 
+    <!-- Product Detail Panel -->
+    <article class="detail-card" id="detail" aria-live="polite"></article>
+  </section>
+
+  <!-- Synced Proportional Shelf Bar -->
+  <section class="shelf-section">
+    <div class="shelf-header">
+      <p class="shelfnote">Tinggi tiap gerabah di rak sesuai ukuran aslinya. Pilih satu untuk melihat detailnya.</p>
+      <span class="shelf-kbd">Gunakan tombol ← / → untuk berpindah gerabah</span>
+    </div>
+    <div class="shelfscroll"><div class="shelf" id="shelf"></div></div>
+  </section>
+</main>
+
+<!-- About & Craftsmanship Process -->
 <section class="about">
   <div class="wrap">
-    <div>
-      <h2>Cara memesan</h2>
-      <ol>
-        <li>Masukkan gerabah ke keranjang.</li>
-        <li>Isi nama dan alamat, lalu kirim pesanan lewat WhatsApp.</li>
-        <li>Kami balas dengan total beserta ongkir dan nomor rekening.</li>
-        <li>Setelah pembayaran masuk, barang dikemas dan dikirim dalam 2 hari kerja.</li>
-      </ol>
+    <div class="process-strip" aria-label="Tahapan pembuatan gerabah">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h3 class="step-title">Putaran Tangan</h3>
+        <p class="step-sub">Tanah liat lokal Kasongan dibentuk perlahan di atas meja putar tradisional.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h3 class="step-title">Jemur 3 Hari</h3>
+        <p class="step-sub">Dikeringkan bertahap di bawah angin dan sinar matahari agar tidak retak saat dibakar.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h3 class="step-title">Bakar Tungku ~800 °C</h3>
+        <p class="step-sub">Dibakar di tungku kayu menghasilkan warna alami, asap, hingga glasir abu.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">04</span>
+        <h3 class="step-title">Peti Kayu &amp; Jerami</h3>
+        <p class="step-sub">Setiap gerabah dikemas rapat dalam peti kayu berlapis jerami kering.</p>
+      </div>
     </div>
-    <div>
-      <h2>Soal retak dan warna</h2>
-      <p>Tanah liat dibakar di suhu sekitar 800 °C, jadi warna dan guratan tiap barang sedikit berbeda dari foto. Itu bukan cacat. Jika barang tiba pecah, kirim foto paketnya dalam 24 jam dan kami ganti.</p>
+
+    <div class="about-cols">
+      <div>
+        <h2>Cara memesan</h2>
+        <ol>
+          <li>Masukkan gerabah ke keranjang.</li>
+          <li>Isi nama dan alamat, lalu kirim pesanan lewat WhatsApp.</li>
+          <li>Kami balas dengan total beserta ongkir dan nomor rekening.</li>
+          <li>Setelah pembayaran masuk, barang dikemas dan dikirim dalam 2 hari kerja.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Soal retak dan warna</h2>
+        <p>Tanah liat dibakar di suhu sekitar 800 °C, jadi warna dan guratan tiap barang sedikit berbeda dari foto. Itu bukan cacat. Jika barang tiba pecah, kirim foto paketnya dalam 24 jam dan kami ganti.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap">Gerabah Sendang, Dusun Kajen, Kasongan, Bantul, Yogyakarta. Buka setiap hari 08.00–16.00.</div></footer>
+<footer>
+  <div class="wrap">Gerabah Sendang, Dusun Kajen, Kasongan, Bantul, Yogyakarta. Buka setiap hari 08.00–16.00.</div>
+</footer>
 
+<!-- Accessible Cart Drawer -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Keranjang" aria-hidden="true">
-  <div class="dhead"><h2>Keranjang</h2><button class="x" id="closeCart" aria-label="Tutup keranjang">×</button></div>
+  <div class="dhead">
+    <h2>Keranjang</h2>
+    <button class="x" id="closeCart" type="button" aria-label="Tutup keranjang">×</button>
+  </div>
   <div id="lines"></div>
   <div class="total"><span>Subtotal</span><span id="sub">Rp0</span></div>
   <form id="order">
     <div><label for="nama">Nama penerima</label><input id="nama" required autocomplete="name"></div>
     <div><label for="alamat">Alamat lengkap dan kota</label><textarea id="alamat" rows="3" required autocomplete="street-address"></textarea></div>
-    <button class="add" type="submit">Kirim pesanan lewat WhatsApp</button>
+    <button class="add-btn" type="submit">Kirim pesanan lewat WhatsApp</button>
     <p class="hint">Ongkir dihitung setelah alamat kami terima.</p>
   </form>
 </aside>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const WA="6281234567890"; // ganti dengan nomor WhatsApp toko
-const P=[
- {id:"kendi",n:"Kendi Jawa",u:"dapur",w:18,h:27,p:85000,c:"--clay",t:"Tanah liat merah, bakar biasa",d:"Kendi untuk menyimpan air minum. Dinding gerabah menguap pelan sehingga airnya tetap sejuk. Cuci dengan air saja.",f:[[.3,0],[.65,.06],[1,.3],[.92,.55],[.5,.68],[.22,.8],[.2,.9],[.34,1]]},
- {id:"cobek",n:"Cobek Bulat",u:"dapur",w:22,h:8,p:55000,c:"--smoke",t:"Tanah liat hitam, diasap",d:"Cobek untuk sambal dan bumbu. Permukaan dalamnya kasar secukupnya sehingga bumbu tidak meluncur. Sebelum dipakai, giling nasi dan garam dulu.",f:[[.5,0],[.9,.3],[1,1]]},
- {id:"pot",n:"Pot Tanam Lurik",u:"taman",w:26,h:30,p:120000,c:"--clay",t:"Tanah liat merah, guratan tangan",d:"Pot dengan lubang drainase dan guratan melingkar. Dindingnya berpori, jadi akar tanaman mudah bernapas.",f:[[.6,0],[.78,.1],[.95,.92],[1,1]]},
- {id:"anglo",n:"Anglo Arang",u:"dapur",w:24,h:24,p:95000,c:"--iron",t:"Tanah liat tahan api",d:"Tungku arang kecil untuk masak sate, jagung, atau menjerang teh. Dapat dipakai langsung di atas api.",f:[[.65,0],[1,.35],[.82,.6],[1,1]]},
- {id:"periuk",n:"Periuk Nasi",u:"dapur",w:24,h:18,p:105000,c:"--smoke",t:"Tanah liat hitam, diasap",d:"Periuk untuk menanak nasi di atas tungku. Nasi matang merata dan beraroma ringan tanah.",f:[[.5,0],[1,.35],[.95,.75],[.7,.9],[.74,1]]},
- {id:"celengan",n:"Celengan Ayam",u:"hias",w:18,h:16,p:35000,c:"--celadon",t:"Glasir celadon",d:"Celengan berbentuk ayam. Untuk mengambil isinya, celengan harus dipecah. Itu memang tujuannya.",f:[[.55,0],[1,.3],[.85,.78],[.3,.92],[.22,1]]},
- {id:"vas",n:"Vas Leher Panjang",u:"hias",w:20,h:40,p:175000,c:"--ash",t:"Glasir abu, bakar dua kali",d:"Vas tinggi untuk ranting kering dan bunga satu tangkai. Glasir abu kayu memberi permukaan halus yang warnanya berubah menurut cahaya.",f:[[.4,0],[.85,.3],[.4,.75],[.3,.95],[.42,1]]},
- {id:"mangkuk",n:"Mangkuk Sayur",u:"dapur",w:16,h:8,p:45000,c:"--celadon",t:"Glasir celadon, aman untuk makanan",d:"Mangkuk dengan glasir di bagian dalam sehingga tidak menyerap kuah. Aman untuk makanan hangat.",f:[[.35,0],[.5,.12],[1,1]]}
+// =========================================================================
+// 1. DATA & STATE (100% PRESERVED FROM ORIGINAL SOURCE)
+// =========================================================================
+const WA = "6281234567890";
+const P = [
+  {id:"kendi",n:"Kendi Jawa",u:"dapur",w:18,h:27,p:85000,c:"clay",t:"Tanah liat merah, bakar biasa",d:"Kendi untuk menyimpan air minum. Dinding gerabah menguap pelan sehingga airnya tetap sejuk. Cuci dengan air saja.",f:[[.3,0],[.65,.06],[1,.3],[.92,.55],[.5,.68],[.22,.8],[.2,.9],[.34,1]]},
+  {id:"cobek",n:"Cobek Bulat",u:"dapur",w:22,h:8,p:55000,c:"smoke",t:"Tanah liat hitam, diasap",d:"Cobek untuk sambal dan bumbu. Permukaan dalamnya kasar secukupnya sehingga bumbu tidak meluncur. Sebelum dipakai, giling nasi dan garam dulu.",f:[[.5,0],[.9,.3],[1,1]]},
+  {id:"pot",n:"Pot Tanam Lurik",u:"taman",w:26,h:30,p:120000,c:"clay",t:"Tanah liat merah, guratan tangan",d:"Pot dengan lubang drainase dan guratan melingkar. Dindingnya berpori, jadi akar tanaman mudah bernapas.",f:[[.6,0],[.78,.1],[.95,.92],[1,1]]},
+  {id:"anglo",n:"Anglo Arang",u:"dapur",w:24,h:24,p:95000,c:"iron",t:"Tanah liat tahan api",d:"Tungku arang kecil untuk masak sate, jagung, atau menjerang teh. Dapat dipakai langsung di atas api.",f:[[.65,0],[1,.35],[.82,.6],[1,1]]},
+  {id:"periuk",n:"Periuk Nasi",u:"dapur",w:24,h:18,p:105000,c:"smoke",t:"Tanah liat hitam, diasap",d:"Periuk untuk menanak nasi di atas tungku. Nasi matang merata dan beraroma ringan tanah.",f:[[.5,0],[1,.35],[.95,.75],[.7,.9],[.74,1]]},
+  {id:"celengan",n:"Celengan Ayam",u:"hias",w:18,h:16,p:35000,c:"celadon",t:"Glasir celadon",d:"Celengan berbentuk ayam. Untuk mengambil isinya, celengan harus dipecah. Itu memang tujuannya.",f:[[.55,0],[1,.3],[.85,.78],[.3,.92],[.22,1]]},
+  {id:"vas",n:"Vas Leher Panjang",u:"hias",w:20,h:40,p:175000,c:"ash",t:"Glasir abu, bakar dua kali",d:"Vas tinggi untuk ranting kering dan bunga satu tangkai. Glasir abu kayu memberi permukaan halus yang warnanya berubah menurut cahaya.",f:[[.4,0],[.85,.3],[.4,.75],[.3,.95],[.42,1]]},
+  {id:"mangkuk",n:"Mangkuk Sayur",u:"dapur",w:16,h:8,p:45000,c:"celadon",t:"Glasir celadon, aman untuk makanan",d:"Mangkuk dengan glasir di bagian dalam sehingga tidak menyerap kuah. Aman untuk makanan hangat.",f:[[.35,0],[.5,.12],[1,1]]}
 ];
-const U=[["semua","Semua"],["dapur","Dapur"],["taman","Taman"],["hias","Hiasan"]];
-const rp=n=>"Rp"+n.toLocaleString("id-ID");
-const $=s=>document.getElementById(s);
-let filter="semua",sel="kendi",cart={};
+const U = [["semua","Semua"],["dapur","Dapur"],["taman","Taman"],["hias","Hiasan"]];
+const CAT_LABEL = {dapur:"Dapur",taman:"Taman",hias:"Hiasan"};
+const SWATCH_HEX = {clay:"#B5623F",smoke:"#3B3633",celadon:"#9DB8A6",ash:"#D6D2C7",iron:"#6E4B3A"};
 
-function shape(p){
-  const W=p.w*10,H=p.h*10,cx=W/2;
-  const R=p.f.map(([x,y])=>[cx+x*W/2,H-y*H]);
-  const L=R.slice().reverse().map(([x,y])=>[2*cx-x,y]);
-  const pts=[...R,...L];
-  let d=`M${R[0][0]} ${H}L${pts[0][0]} ${pts[0][1]}`;
-  for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];d+=`Q${a[0]} ${a[1]} ${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`}
-  d+=`L${L[L.length-1][0]} ${L[L.length-1][1]}L${L[L.length-1][0]} ${H}Z`;
-  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="var(${p.c})" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
-}
-function drawFilters(){
-  $("filters").innerHTML=U.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join("");
-}
-function drawShelf(){
-  const list=P.filter(p=>filter==="semua"||p.u===filter);
-  if(!list.find(p=>p.id===sel))sel=list[0].id;
-  $("shelf").innerHTML=list.map((p,i)=>`<button class="slot" data-id="${p.id}" style="--w:${p.w};--h:${p.h};--i:${i}" aria-pressed="${p.id===sel}">${shape(p)}<span>${p.n}</span></button>`).join("");
-  drawDetail();
-}
-function drawDetail(){
-  const p=P.find(x=>x.id===sel);
-  $("detail").innerHTML=`<div><h2>${p.n}</h2><p>${p.d}</p></div>
-  <div><dl><dt>Ukuran</dt><dd>${p.w} × ${p.h} cm</dd><dt>Bahan</dt><dd>${p.t}</dd></dl>
-  <div class="price">${rp(p.p)}</div><button class="add" data-add="${p.id}">Masukkan ke keranjang</button></div>`;
-}
-function drawCart(){
-  const ids=Object.keys(cart);
-  const n=ids.reduce((s,i)=>s+cart[i],0);
-  $("count").textContent=n;
-  $("lines").innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id===i);return `<div class="line"><strong>${p.n}</strong><span>${rp(p.p*cart[i])}</span><div class="qty"><button data-q="${i}" data-s="-1" aria-label="Kurangi ${p.n}">−</button><span>${cart[i]}</span><button data-q="${i}" data-s="1" aria-label="Tambah ${p.n}">+</button></div></div>`}).join(""):`<p class="empty">Keranjang masih kosong. Pilih gerabah di rak.</p>`;
-  $("sub").textContent=rp(ids.reduce((s,i)=>s+P.find(x=>x.id===i).p*cart[i],0));
-  $("order").style.display=ids.length?"grid":"none";
-}
-function toggle(o){document.body.classList.toggle("open",o);$("drawer").setAttribute("aria-hidden",!o);if(o)$("closeCart").focus()}
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const $ = id => document.getElementById(id);
 
-document.addEventListener("click",e=>{
-  const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.f){filter=t.dataset.f;drawFilters();drawShelf()}
-  else if(t.dataset.id){sel=t.dataset.id;document.querySelectorAll(".slot").forEach(s=>s.setAttribute("aria-pressed",s===t));drawDetail()}
-  else if(t.dataset.add){cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;drawCart();toggle(true)}
-  else if(t.dataset.q){const i=t.dataset.q;cart[i]+=+t.dataset.s;if(cart[i]<1)delete cart[i];drawCart()}
-  else if(t.id==="openCart")toggle(true);
-  else if(t.id==="closeCart")toggle(false);
+let filter = "semua";
+let sel = "kendi";
+let cart = {};
+let viewMode = "inspect"; // "inspect" | "shelf"
+let lightPreset = "pagi"; // "pagi" | "sore" | "galeri"
+let showDims = true;
+let autoSpin = true;
+let periukLidOpen = false;
+let toastTimer = null;
+
+function getFilteredList() {
+  return P.filter(p => filter === "semua" || p.u === filter);
+}
+
+function showToast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+// =========================================================================
+// 2. THEME TOGGLE (LIGHT DEFAULT + DARK MODE)
+// =========================================================================
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  $("themeLabel").textContent = theme === "dark" ? "Terang" : "Gelap";
+  if (window.updateThreeTheme) window.updateThreeTheme(theme);
+}
+
+$("themeToggle").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  applyTheme(cur === "dark" ? "light" : "dark");
 });
-$("scrim").onclick=()=>toggle(false);
-document.addEventListener("keydown",e=>{if(e.key==="Escape")toggle(false)});
-$("order").onsubmit=e=>{
+
+// =========================================================================
+// 3. UI RENDERING (FILTERS, SILHOUETTE SHELF, DETAIL PANEL, CART)
+// =========================================================================
+function shapeSVG(p) {
+  const W = p.w * 10, H = p.h * 10;
+  const fill = `var(--${p.c})`;
+  const stroke = `var(--ink)`;
+
+  // Authentic 2D vector silhouettes matching each real-world ceramic piece
+  if (p.id === "celengan") {
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M46 ${H-2} L134 ${H-2} C152 ${H-8} 166 ${H-38} 168 ${H-78} C174 ${H-106} 166 ${H-134} 152 ${H-142} C144 ${H-122} 134 ${H-106} 122 ${H-104} C106 ${H-104} 90 ${H-106} 76 ${H-106} C68 ${H-122} 66 ${H-138} 56 ${H-146} C52 ${H-158} 42 ${H-156} 38 ${H-146} C32 ${H-152} 24 ${H-144} 26 ${H-134} L10 ${H-124} L24 ${H-114} C22 ${H-104} 28 ${H-96} 34 ${H-94} C22 ${H-74} 20 ${H-34} 46 ${H-2} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line x1="82" y1="${H-102}" x2="114" y2="${H-102}" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+      <path d="M56 ${H-58} C78 ${H-72} 112 ${H-68} 130 ${H-48} C112 ${H-34} 78 ${H-34} 56 ${H-58} Z" fill="none" stroke="${stroke}" stroke-width="1.3" opacity=".55" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  if (p.id === "kendi") {
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M62 ${H-2} L118 ${H-2} C134 ${H-16} 160 ${H-60} 158 ${H-108} C156 ${H-142} 134 ${H-166} 110 ${H-180} L106 ${H-236} L116 ${H-262} L118 ${H-268} L62 ${H-268} L64 ${H-262} L74 ${H-236} L70 ${H-180} C46 ${H-166} 24 ${H-142} 22 ${H-108} C20 ${H-60} 46 ${H-16} 62 ${H-2} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="M138 ${H-146} L174 ${H-196} L164 ${H-204} L124 ${H-164} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <ellipse cx="90" cy="${H-198}" rx="20" ry="4" fill="none" stroke="${stroke}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  if (p.id === "cobek") {
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M56 ${H-2} L164 ${H-2} C198 ${H-8} 214 ${H-34} 218 ${H-62} L204 ${H-62} C194 ${H-32} 164 ${H-22} 110 ${H-22} C56 ${H-22} 26 ${H-32} 16 ${H-62} L2 ${H-62} C6 ${H-34} 22 ${H-8} 56 ${H-2} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="M98 ${H-24} C122 ${H-24} 138 ${H-42} 154 ${H-62} C164 ${H-74} 180 ${H-76} 186 ${H-68} C190 ${H-60} 176 ${H-48} 160 ${H-36} C144 ${H-24} 118 ${H-16} 98 ${H-24} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  if (p.id === "pot") {
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M54 ${H-2} L206 ${H-2} L246 ${H-268} L256 ${H-280} L256 ${H-296} L4 ${H-296} L4 ${H-280} L14 ${H-268} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line x1="22" y1="${H-235}" x2="238" y2="${H-235}" stroke="${stroke}" stroke-width="1.4" opacity=".55" vector-effect="non-scaling-stroke"/>
+      <line x1="30" y1="${H-185}" x2="230" y2="${H-185}" stroke="${stroke}" stroke-width="1.4" opacity=".55" vector-effect="non-scaling-stroke"/>
+      <line x1="38" y1="${H-135}" x2="222" y2="${H-135}" stroke="${stroke}" stroke-width="1.4" opacity=".55" vector-effect="non-scaling-stroke"/>
+      <line x1="46" y1="${H-85}" x2="214" y2="${H-85}" stroke="${stroke}" stroke-width="1.4" opacity=".55" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  if (p.id === "anglo") {
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M44 ${H-2} L196 ${H-2} L216 ${H-78} L190 ${H-136} L228 ${H-216} L216 ${H-238} L194 ${H-218} L134 ${H-218} L120 ${H-238} L106 ${H-218} L46 ${H-218} L24 ${H-238} L12 ${H-216} L50 ${H-136} L24 ${H-78} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="M88 ${H-2} L88 ${H-68} C88 ${H-94} 152 ${H-94} 152 ${H-68} L152 ${H-2} Z" fill="var(--bg)" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  if (p.id === "periuk") {
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M62 ${H-2} L178 ${H-2} C216 ${H-16} 226 ${H-58} 214 ${H-96} C204 ${H-118} 186 ${H-128} 174 ${H-134} L184 ${H-146} L56 ${H-146} L66 ${H-134} C54 ${H-128} 36 ${H-118} 26 ${H-96} C14 ${H-58} 24 ${H-16} 62 ${H-2} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="M58 ${H-146} C74 ${H-166} 166 ${H-166} 182 ${H-146} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <circle cx="120" cy="${H-168}" r="10" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <path d="M28 ${H-102} C10 ${H-104} 10 ${H-80} 26 ${H-80}" fill="none" stroke="${stroke}" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+      <path d="M212 ${H-102} C230 ${H-104} 230 ${H-80} 214 ${H-80}" fill="none" stroke="${stroke}" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  if (p.id === "mangkuk") {
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <path d="M50 ${H-2} L110 ${H-2} L114 ${H-14} C140 ${H-24} 154 ${H-46} 158 ${H-76} L2 ${H-76} C6 ${H-46} 20 ${H-24} 46 ${H-14} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <line x1="46" y1="${H-14}" x2="114" y2="${H-14}" stroke="${stroke}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+  // Vas Leher Panjang
+  const cx = W / 2;
+  const R = p.f.map(([x, y]) => [cx + x * W / 2, H - y * H]);
+  const L = R.slice().reverse().map(([x, y]) => [2 * cx - x, y]);
+  const pts = [...R, ...L];
+  let d = `M${R[0][0]} ${H}L${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    d += `Q${a[0]} ${a[1]} ${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2}`;
+  }
+  d += `L${L[L.length - 1][0]} ${L[L.length - 1][1]}L${L[L.length - 1][0]} ${H}Z`;
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function drawFilters() {
+  $("filters").innerHTML = U.map(([k, l]) =>
+    `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filter}">${l}</button>`
+  ).join("");
+}
+
+function drawShelf() {
+  const list = getFilteredList();
+  if (!list.find(p => p.id === sel)) sel = list[0].id;
+  $("shelf").innerHTML = list.map((p, i) =>
+    `<button class="slot" type="button" data-id="${p.id}" style="--w:${p.w};--h:${p.h};--i:${i}" aria-pressed="${p.id === sel}">${shapeSVG(p)}<span>${p.n}</span></button>`
+  ).join("");
+  drawDetail();
+  if (window.syncThreeScene) window.syncThreeScene();
+}
+
+function drawDetail() {
+  const p = P.find(x => x.id === sel);
+  if (!p) return;
+
+  $("detail").innerHTML = `
+    <div>
+      <div class="detail-meta-top">
+        <span class="cat-badge">${CAT_LABEL[p.u] || p.u}</span>
+        <div class="nav-arrows">
+          <button class="arrow-btn" id="prevItem" type="button" aria-label="Gerabah sebelumnya">←</button>
+          <button class="arrow-btn" id="nextItem" type="button" aria-label="Gerabah berikutnya">→</button>
+        </div>
+      </div>
+      <h2>${p.n}</h2>
+      <p class="detail-desc">${p.d}</p>
+    </div>
+    <div>
+      <dl class="spec-list">
+        <dt>Ukuran</dt>
+        <dd>${p.w} × ${p.h} cm</dd>
+        <dt>Bahan</dt>
+        <dd><span class="swatch" style="background:${SWATCH_HEX[p.c]}" aria-hidden="true"></span>${p.t}</dd>
+        <dt>Kemasan</dt>
+        <dd>Peti kayu &amp; jerami</dd>
+      </dl>
+      <div class="price-row">
+        <div class="price">${rp(p.p)}</div>
+        <span class="price-note">Siap kirim 2 hari kerja</span>
+      </div>
+      <button class="add-btn" type="button" data-add="${p.id}">Masukkan ke keranjang</button>
+    </div>
+  `;
+
+  // Tampilkan tombol buka/tutup khusus Periuk Nasi saat mode Inspeksi 3D
+  const lidBtn = $("toggleLid");
+  if (lidBtn) {
+    const showLid = (sel === "periuk" && viewMode === "inspect");
+    lidBtn.style.display = showLid ? "inline-block" : "none";
+    lidBtn.setAttribute("aria-pressed", String(periukLidOpen));
+    lidBtn.textContent = periukLidOpen ? "Tutup Periuk" : "Buka Tutup";
+  }
+}
+
+function drawCart() {
+  const ids = Object.keys(cart);
+  const count = ids.reduce((s, id) => s + cart[id], 0);
+  $("count").textContent = count;
+
+  if (!ids.length) {
+    $("lines").innerHTML = `<p class="empty">Keranjang masih kosong. Pilih gerabah di rak atau galeri 3D.</p>`;
+    $("sub").textContent = rp(0);
+    $("order").style.display = "none";
+    return;
+  }
+
+  $("lines").innerHTML = ids.map(id => {
+    const p = P.find(x => x.id === id);
+    return `
+      <div class="line">
+        <strong>${p.n}</strong>
+        <span>${rp(p.p * cart[id])}</span>
+        <div class="qty">
+          <button type="button" data-q="${id}" data-s="-1" aria-label="Kurangi ${p.n}">−</button>
+          <span>${cart[id]}</span>
+          <button type="button" data-q="${id}" data-s="1" aria-label="Tambah ${p.n}">+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const subtotal = ids.reduce((s, id) => s + P.find(x => x.id === id).p * cart[id], 0);
+  $("sub").textContent = rp(subtotal);
+  $("order").style.display = "grid";
+}
+
+function toggleCart(open) {
+  document.body.classList.toggle("open", open);
+  $("drawer").setAttribute("aria-hidden", String(!open));
+  if (open) $("closeCart").focus();
+}
+
+function selectProduct(id) {
+  if (!P.find(x => x.id === id)) return;
+  sel = id;
+  document.querySelectorAll(".slot").forEach(s => {
+    s.setAttribute("aria-pressed", String(s.dataset.id === sel));
+  });
+  drawDetail();
+  if (window.syncThreeScene) window.syncThreeScene();
+}
+
+function cycleProduct(dir) {
+  const list = getFilteredList();
+  if (list.length <= 1) return;
+  const idx = list.findIndex(p => p.id === sel);
+  const next = (idx + dir + list.length) % list.length;
+  selectProduct(list[next].id);
+}
+
+// =========================================================================
+// 4. EVENT LISTENERS (UI & KEYBOARD)
+// =========================================================================
+document.addEventListener("click", e => {
+  const t = e.target.closest("button");
+  if (!t) return;
+
+  if (t.dataset.f) {
+    filter = t.dataset.f;
+    drawFilters();
+    drawShelf();
+  } else if (t.dataset.id) {
+    selectProduct(t.dataset.id);
+  } else if (t.dataset.add) {
+    const id = t.dataset.add;
+    const p = P.find(x => x.id === id);
+    cart[id] = (cart[id] || 0) + 1;
+    drawCart();
+    if (p) showToast(`${p.n} ditambahkan ke keranjang`);
+    toggleCart(true);
+  } else if (t.dataset.q) {
+    const id = t.dataset.q;
+    cart[id] += Number(t.dataset.s);
+    if (cart[id] < 1) delete cart[id];
+    drawCart();
+  } else if (t.id === "openCart") {
+    toggleCart(true);
+  } else if (t.id === "closeCart") {
+    toggleCart(false);
+  } else if (t.id === "prevItem") {
+    cycleProduct(-1);
+  } else if (t.id === "nextItem") {
+    cycleProduct(1);
+  } else if (t.id === "modeInspect") {
+    viewMode = "inspect";
+    $("modeInspect").setAttribute("aria-pressed", "true");
+    $("modeShelf").setAttribute("aria-pressed", "false");
+    $("stageHint").textContent = "Geser untuk memutar · Gulir untuk zoom";
+    drawDetail();
+    if (window.syncThreeScene) window.syncThreeScene();
+  } else if (t.id === "modeShelf") {
+    viewMode = "shelf";
+    $("modeInspect").setAttribute("aria-pressed", "false");
+    $("modeShelf").setAttribute("aria-pressed", "true");
+    $("stageHint").textContent = "Klik gerabah di rak 3D · Geser untuk melihat sudut";
+    drawDetail();
+    if (window.syncThreeScene) window.syncThreeScene();
+  } else if (t.dataset.light) {
+    lightPreset = t.dataset.light;
+    document.querySelectorAll("[data-light]").forEach(b => {
+      b.setAttribute("aria-pressed", String(b === t));
+    });
+    if (window.applyLightPreset) window.applyLightPreset(lightPreset);
+  } else if (t.id === "toggleLid") {
+    periukLidOpen = !periukLidOpen;
+    t.setAttribute("aria-pressed", String(periukLidOpen));
+    t.textContent = periukLidOpen ? "Tutup Periuk" : "Buka Tutup";
+  } else if (t.id === "toggleDims") {
+    showDims = !showDims;
+    t.setAttribute("aria-pressed", String(showDims));
+    if (window.syncThreeDims) window.syncThreeDims();
+  } else if (t.id === "toggleSpin") {
+    autoSpin = !autoSpin;
+    t.setAttribute("aria-pressed", String(autoSpin));
+  } else if (t.id === "zoomIn") {
+    if (window.nudgeThreeZoom) window.nudgeThreeZoom(-0.85);
+  } else if (t.id === "zoomOut") {
+    if (window.nudgeThreeZoom) window.nudgeThreeZoom(0.85);
+  }
+});
+
+$("scrim").addEventListener("click", () => toggleCart(false));
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    toggleCart(false);
+    return;
+  }
+  const tag = document.activeElement && document.activeElement.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || document.body.classList.contains("open")) return;
+  if (e.key === "ArrowLeft") cycleProduct(-1);
+  if (e.key === "ArrowRight") cycleProduct(1);
+});
+
+$("order").addEventListener("submit", e => {
   e.preventDefault();
-  const ids=Object.keys(cart);
-  const rows=ids.map(i=>{const p=P.find(x=>x.id===i);return `- ${p.n} × ${cart[i]} = ${rp(p.p*cart[i])}`}).join("\n");
-  const msg=`Halo Gerabah Sendang, saya ingin memesan:\n${rows}\n\nSubtotal: ${$("sub").textContent}\nNama: ${$("nama").value}\nAlamat: ${$("alamat").value}\n\nMohon info ongkir dan nomor rekening.`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
-};
-drawFilters();drawShelf();drawCart();
+  const ids = Object.keys(cart);
+  if (!ids.length) {
+    showToast("Keranjang masih kosong");
+    return;
+  }
+  const rows = ids.map(id => {
+    const p = P.find(x => x.id === id);
+    return `- ${p.n} × ${cart[id]} = ${rp(p.p * cart[id])}`;
+  }).join("\n");
+  const msg = `Halo Gerabah Sendang, saya ingin memesan:\n${rows}\n\nSubtotal: ${$("sub").textContent}\nNama: ${$("nama").value}\nAlamat: ${$("alamat").value}\n\nMohon info ongkir dan nomor rekening.`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+// =========================================================================
+// 5. THREE.JS 3D POTTERY GALLERY STUDIO (REAL-WORLD SCALE: 1 UNIT = 10 CM)
+// =========================================================================
+function createCeramicTexture(type) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext("2d");
+
+  if (type === "clay") {
+    const g = ctx.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, "#C4704B");
+    g.addColorStop(0.5, "#B5623F");
+    g.addColorStop(1, "#9A4E2E");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 512);
+    // Horizontal throwing wheel striations
+    for (let y = 0; y < 512; y += 3) {
+      ctx.fillStyle = y % 6 === 0 ? "rgba(65,28,14,0.08)" : "rgba(255,220,190,0.06)";
+      ctx.fillRect(0, y, 512, 1.5);
+    }
+    for (let i = 0; i < 4500; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? "rgba(62,25,12,0.12)" : "rgba(235,170,130,0.1)";
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+    }
+  } else if (type === "smoke") {
+    const g = ctx.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, "#46403C");
+    g.addColorStop(0.55, "#36312E");
+    g.addColorStop(1, "#262220");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 4) {
+      ctx.fillStyle = "rgba(18,16,15,0.14)";
+      ctx.fillRect(0, y, 512, 1.5);
+    }
+    for (let i = 0; i < 5000; i++) {
+      ctx.fillStyle = Math.random() > 0.4 ? "rgba(15,13,12,0.22)" : "rgba(120,112,104,0.12)";
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 2.5, 2.5);
+    }
+  } else if (type === "iron") {
+    ctx.fillStyle = "#6E4B3A";
+    ctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 6500; i++) {
+      const r = Math.random();
+      ctx.fillStyle = r < 0.35 ? "rgba(38,24,18,0.26)" : (r < 0.7 ? "rgba(138,98,74,0.18)" : "rgba(20,16,14,0.22)");
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 2.5, 2.5);
+    }
+  } else if (type === "celadon") {
+    const g = ctx.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, "#AEC8B7");
+    g.addColorStop(0.55, "#98B5A2");
+    g.addColorStop(1, "#7D9B88");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 512);
+    // Delicate celadon glaze craquelure lines
+    ctx.strokeStyle = "rgba(55,78,66,0.14)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 65; i++) {
+      let x = Math.random() * 512, y = Math.random() * 512;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      for (let s = 0; s < 5; s++) {
+        x += (Math.random() - 0.5) * 65;
+        y += (Math.random() - 0.5) * 65;
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  } else if (type === "ash") {
+    const g = ctx.createLinearGradient(0, 0, 0, 512);
+    g.addColorStop(0, "#DFDCD2");
+    g.addColorStop(0.45, "#CFCBC0");
+    g.addColorStop(0.85, "#B9B3A5");
+    g.addColorStop(1, "#9C9486");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 512);
+    // Subtle wood-ash glaze drips & mineral flecks
+    for (let i = 0; i < 38; i++) {
+      const dx = Math.random() * 512;
+      const dw = 6 + Math.random() * 16;
+      const dh = 120 + Math.random() * 280;
+      const dg = ctx.createLinearGradient(0, 0, 0, dh);
+      dg.addColorStop(0, "rgba(245,243,238,0.22)");
+      dg.addColorStop(1, "rgba(120,112,96,0.0)");
+      ctx.fillStyle = dg;
+      ctx.fillRect(dx, 0, dw, dh);
+    }
+    for (let i = 0; i < 2400; i++) {
+      ctx.fillStyle = "rgba(75,68,58,0.12)";
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 1.8, 1.8);
+    }
+  } else if (type === "wood") {
+    ctx.fillStyle = "#8C6342";
+    ctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 320; i++) {
+      ctx.fillStyle = i % 2 === 0 ? "rgba(62,38,20,0.16)" : "rgba(176,132,94,0.12)";
+      ctx.fillRect(0, Math.random() * 512, 512, 1.5 + Math.random() * 4);
+    }
+  } else {
+    // Raw unglazed stoneware clay foot
+    ctx.fillStyle = "#B8A592";
+    ctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 3500; i++) {
+      ctx.fillStyle = "rgba(72,58,46,0.14)";
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  return tex;
+}
+
+// Helper: create thick-walled hollow LatheGeometry from outer profile [[r, y], ...]
+function buildHollowLathe(outerPts, wallThickness, segments, phiStart, phiLength) {
+  const pts = [];
+  // Center bottom
+  pts.push(new THREE.Vector2(0.001, outerPts[0][1]));
+  // Outer wall bottom -> top
+  for (let i = 0; i < outerPts.length; i++) {
+    pts.push(new THREE.Vector2(Math.max(0.002, outerPts[i][0]), outerPts[i][1]));
+  }
+  // Rounded rim top -> inner wall top -> bottom
+  const top = outerPts[outerPts.length - 1];
+  const innerTopR = Math.max(0.02, top[0] - wallThickness);
+  pts.push(new THREE.Vector2(top[0] - wallThickness * 0.45, top[1] + wallThickness * 0.18));
+  pts.push(new THREE.Vector2(innerTopR, top[1] - wallThickness * 0.05));
+
+  for (let i = outerPts.length - 2; i >= 0; i--) {
+    const r = Math.max(0.01, outerPts[i][0] - wallThickness);
+    const y = Math.max(outerPts[0][1] + wallThickness * 1.15, outerPts[i][1]);
+    pts.push(new THREE.Vector2(r, y));
+  }
+  pts.push(new THREE.Vector2(0.001, outerPts[0][1] + wallThickness * 1.15));
+
+  return new THREE.LatheGeometry(
+    pts,
+    segments || 56,
+    phiStart !== undefined ? phiStart : 0,
+    phiLength !== undefined ? phiLength : Math.PI * 2
+  );
+}
+
+function initPottery3D() {
+  try {
+    if (typeof THREE === "undefined") return;
+    const viewport = $("stageViewport");
+    const canvas = $("pottery-canvas");
+    if (!viewport || !canvas) return;
+
+    const scene = new THREE.Scene();
+    let isDarkTheme = document.documentElement.getAttribute("data-theme") === "dark";
+    scene.background = new THREE.Color(isDarkTheme ? 0x1d1a18 : 0xdcd8ce);
+
+    const width = viewport.clientWidth || 680;
+    const height = viewport.clientHeight || 430;
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.05, 80);
+
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    // Softbox studio environment via PMREMGenerator for authentic glaze reflections
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x4a4640);
+    const softboxMat1 = new THREE.MeshBasicMaterial({ color: 0xfff8eb });
+    const softboxMat2 = new THREE.MeshBasicMaterial({ color: 0xdbeafe });
+    const sb1 = new THREE.Mesh(new THREE.PlaneGeometry(14, 9), softboxMat1);
+    sb1.position.set(8, 8, 8);
+    sb1.lookAt(0, 0, 0);
+    envScene.add(sb1);
+    const sb2 = new THREE.Mesh(new THREE.PlaneGeometry(12, 8), softboxMat2);
+    sb2.position.set(-9, 6, -6);
+    sb2.lookAt(0, 0, 0);
+    envScene.add(sb2);
+    const sbTop = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), softboxMat1);
+    sbTop.position.set(0, 12, 0);
+    sbTop.rotation.x = Math.PI / 2;
+    envScene.add(sbTop);
+    scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+    pmrem.dispose();
+
+    // --- LIGHTING RIG ---
+    const hemiLight = new THREE.HemisphereLight(0xfff7ed, 0x5c534a, 0.72);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfff3de, 1.45);
+    keyLight.position.set(5.5, 8.5, 6.0);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.camera.near = 1;
+    keyLight.shadow.camera.far = 28;
+    keyLight.shadow.camera.left = -9;
+    keyLight.shadow.camera.right = 9;
+    keyLight.shadow.camera.top = 7;
+    keyLight.shadow.camera.bottom = -4;
+    keyLight.shadow.bias = -0.0004;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.52);
+    rimLight.position.set(-6.0, 5.0, -5.5);
+    scene.add(rimLight);
+
+    const warmFill = new THREE.PointLight(0xffb86c, 0.25, 18);
+    warmFill.position.set(-3.5, 2.2, 4.0);
+    scene.add(warmFill);
+
+    window.applyLightPreset = function(preset) {
+      if (preset === "sore") {
+        keyLight.color.setHex(0xffc98b);
+        keyLight.intensity = 1.65;
+        keyLight.position.set(7.2, 5.2, 5.5);
+        rimLight.color.setHex(0xf97316);
+        rimLight.intensity = 0.48;
+        hemiLight.intensity = 0.56;
+        warmFill.intensity = 0.55;
+      } else if (preset === "galeri") {
+        keyLight.color.setHex(0xffffff);
+        keyLight.intensity = 1.55;
+        keyLight.position.set(2.5, 10.0, 5.0);
+        rimLight.color.setHex(0xe2e8f0);
+        rimLight.intensity = 0.65;
+        hemiLight.intensity = 0.48;
+        warmFill.intensity = 0.12;
+      } else {
+        // Cahaya Pagi
+        keyLight.color.setHex(0xfff3de);
+        keyLight.intensity = 1.45;
+        keyLight.position.set(5.5, 8.5, 6.0);
+        rimLight.color.setHex(0xdbeafe);
+        rimLight.intensity = 0.52;
+        hemiLight.intensity = 0.72;
+        warmFill.intensity = 0.25;
+      }
+    };
+
+    // --- MATERIALS LIBRARY ---
+    const materials = {
+      clay: new THREE.MeshStandardMaterial({ map: createCeramicTexture("clay"), roughness: 0.84, metalness: 0.02 }),
+      smoke: new THREE.MeshStandardMaterial({ map: createCeramicTexture("smoke"), roughness: 0.88, metalness: 0.04 }),
+      iron: new THREE.MeshStandardMaterial({ map: createCeramicTexture("iron"), roughness: 0.92, metalness: 0.05 }),
+      celadon: new THREE.MeshStandardMaterial({ map: createCeramicTexture("celadon"), roughness: 0.16, metalness: 0.06, envMapIntensity: 1.25 }),
+      ash: new THREE.MeshStandardMaterial({ map: createCeramicTexture("ash"), roughness: 0.26, metalness: 0.05, envMapIntensity: 1.1 }),
+      rawFoot: new THREE.MeshStandardMaterial({ map: createCeramicTexture("raw"), roughness: 0.9, metalness: 0.02 }),
+      darkInside: new THREE.MeshStandardMaterial({ color: 0x1a1715, roughness: 0.96 }),
+      charcoal: new THREE.MeshStandardMaterial({ color: 0x191716, roughness: 0.94, metalness: 0.08 }),
+      combClay: new THREE.MeshStandardMaterial({ color: 0x7a9987, roughness: 0.22, metalness: 0.05, envMapIntensity: 1.15 }),
+      wood: new THREE.MeshStandardMaterial({ map: createCeramicTexture("wood"), roughness: 0.72, metalness: 0.03 }),
+      stone: new THREE.MeshStandardMaterial({ color: 0xcdc6ba, roughness: 0.88, metalness: 0.02 })
+    };
+
+    // --- STUDIO FLOOR & PEDESTALS ---
+    const shadowFloor = new THREE.Mesh(
+      new THREE.PlaneGeometry(40, 40),
+      new THREE.ShadowMaterial({ opacity: 0.22 })
+    );
+    shadowFloor.rotation.x = -Math.PI / 2;
+    shadowFloor.position.y = -0.004;
+    shadowFloor.receiveShadow = true;
+    scene.add(shadowFloor);
+
+    // Inspect Mode Turntable Pedestal (Teak Wood + Limestone Ring)
+    const turntableGroup = new THREE.Group();
+    const woodTop = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.82, 0.14, 64), materials.wood);
+    woodTop.position.y = -0.07;
+    woodTop.receiveShadow = true;
+    woodTop.castShadow = true;
+    turntableGroup.add(woodTop);
+
+    const stoneBase = new THREE.Mesh(new THREE.CylinderGeometry(1.92, 1.98, 0.16, 64), materials.stone);
+    stoneBase.position.y = -0.22;
+    stoneBase.receiveShadow = true;
+    turntableGroup.add(stoneBase);
+    scene.add(turntableGroup);
+
+    // Shelf Mode Solid Teak Gallery Plank
+    const shelfGroup = new THREE.Group();
+    const plank = new THREE.Mesh(new THREE.BoxGeometry(20, 0.22, 3.3), materials.wood);
+    plank.position.set(0, -0.11, 0);
+    plank.receiveShadow = true;
+    plank.castShadow = true;
+    shelfGroup.add(plank);
+
+    const highlightRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.95, 1.06, 48),
+      new THREE.MeshBasicMaterial({ color: 0x2f5d4c, side: THREE.DoubleSide, transparent: true, opacity: 0.8 })
+    );
+    highlightRing.rotation.x = -Math.PI / 2;
+    highlightRing.position.y = 0.008;
+    shelfGroup.add(highlightRing);
+    shelfGroup.visible = false;
+    scene.add(shelfGroup);
+
+    // =========================================================================
+    // 6. AUTHENTIC 3D SCULPTED POTTERY BUILDERS (1 UNIT = 10 CM)
+    // =========================================================================
+    const potteryMeshes = {};
+    const interactiveObjects = [];
+
+    function tagInteractive(obj, id) {
+      obj.traverse(child => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          child.userData.productId = id;
+          interactiveObjects.push(child);
+        }
+      });
+    }
+
+    // 1. KENDI JAWA (18 x 27 cm)
+    function buildKendi(p) {
+      const g = new THREE.Group();
+      const H = p.h * 0.1; // 2.7
+      const R = (p.w * 0.5) * 0.1; // 0.9
+      const profile = [
+        [R * 0.34, 0],
+        [R * 0.58, H * 0.06],
+        [R * 0.92, H * 0.24],
+        [R * 0.96, H * 0.38],
+        [R * 0.80, H * 0.54],
+        [R * 0.36, H * 0.67],
+        [R * 0.21, H * 0.77],
+        [R * 0.20, H * 0.88],
+        [R * 0.34, H * 0.96],
+        [R * 0.36, H]
+      ];
+      const body = new THREE.Mesh(buildHollowLathe(profile, 0.06, 56), materials.clay);
+      g.add(body);
+
+      // Decorative neck collar ring
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(R * 0.24, 0.042, 16, 40), materials.clay);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.y = H * 0.75;
+      g.add(collar);
+
+      // Classic Javanese tapered pouring spout (cerat) on shoulder
+      const spoutGroup = new THREE.Group();
+      spoutGroup.position.set(R * 0.72, H * 0.44, 0);
+      spoutGroup.rotation.z = -0.68;
+      const spoutMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.19, 0.78, 28), materials.clay);
+      spoutMesh.position.y = 0.32;
+      spoutGroup.add(spoutMesh);
+
+      const spoutRim = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.018, 12, 24), materials.clay);
+      spoutRim.rotation.x = Math.PI / 2;
+      spoutRim.position.y = 0.71;
+      spoutGroup.add(spoutRim);
+
+      const spoutHole = new THREE.Mesh(new THREE.CircleGeometry(0.052, 20), materials.darkInside);
+      spoutHole.rotation.x = -Math.PI / 2;
+      spoutHole.position.y = 0.715;
+      spoutGroup.add(spoutHole);
+      g.add(spoutGroup);
+
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // 2. COBEK BULAT + ULEKAN / MUNTU (22 x 8 cm)
+    function buildCobek(p) {
+      const g = new THREE.Group();
+      const H = p.h * 0.1; // 0.8
+      const R = (p.w * 0.5) * 0.1; // 1.1
+      const profile = [
+        [R * 0.52, 0],
+        [R * 0.78, H * 0.18],
+        [R * 0.94, H * 0.52],
+        [R * 1.0, H * 0.90],
+        [R * 0.98, H]
+      ];
+      const bowl = new THREE.Mesh(buildHollowLathe(profile, 0.13, 56), materials.smoke);
+      g.add(bowl);
+
+      // Authentic Javanese clay pestle (ulekan / muntu) resting inside the cobek
+      const ulekan = new THREE.Group();
+      const ulekanPts = [
+        new THREE.Vector2(0.001, 0),
+        new THREE.Vector2(0.19, 0.04),
+        new THREE.Vector2(0.24, 0.16),
+        new THREE.Vector2(0.22, 0.34),
+        new THREE.Vector2(0.15, 0.54),
+        new THREE.Vector2(0.12, 0.78),
+        new THREE.Vector2(0.14, 1.08),
+        new THREE.Vector2(0.13, 1.26),
+        new THREE.Vector2(0.001, 1.32)
+      ];
+      const uMesh = new THREE.Mesh(new THREE.LatheGeometry(ulekanPts, 32), materials.smoke);
+      // Slight natural elbow curve by tilting & seating inside the mortar
+      ulekan.add(uMesh);
+      ulekan.position.set(-0.22, 0.34, 0.08);
+      ulekan.rotation.z = -1.16;
+      ulekan.rotation.y = 0.35;
+      g.add(ulekan);
+
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // 3. POT TANAM LURIK (26 x 30 cm)
+    function buildPot(p) {
+      const g = new THREE.Group();
+      const H = p.h * 0.1; // 3.0
+      const R = (p.w * 0.5) * 0.1; // 1.3
+      const profile = [];
+      const steps = 26;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        let r = R * (0.56 + t * 0.38);
+        // Hand-carved horizontal lurik grooves along middle wall
+        if (t > 0.14 && t < 0.86) {
+          r += Math.sin(t * Math.PI * 18) * 0.024;
+        }
+        // Thick rolled top lip
+        if (t >= 0.90) {
+          r = R * (0.94 + Math.sin(((t - 0.90) / 0.10) * Math.PI) * 0.07);
+        }
+        profile.push([r, t * H]);
+      }
+      const pot = new THREE.Mesh(buildHollowLathe(profile, 0.11, 60), materials.clay);
+      g.add(pot);
+
+      // Visible central drainage hole inside the base
+      const drainHole = new THREE.Mesh(new THREE.CircleGeometry(0.15, 24), materials.darkInside);
+      drainHole.rotation.x = -Math.PI / 2;
+      drainHole.position.y = 0.135;
+      g.add(drainHole);
+
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // 4. ANGLO ARANG (24 x 24 cm) — Open arched draft doorway, charcoal grate, coals, 3 pot prongs
+    function buildAnglo(p) {
+      const g = new THREE.Group();
+      const H = p.h * 0.1; // 2.4
+      const R = (p.w * 0.5) * 0.1; // 1.2
+
+      // Lower ash chamber with genuine open front doorway (skipping front 62 deg arc)
+      const doorArc = 1.05; // ~60 degrees open at +Z front
+      const lowerProfile = [
+        [R * 0.72, 0],
+        [R * 0.82, H * 0.14],
+        [R * 0.86, H * 0.30],
+        [R * 0.78, H * 0.45]
+      ];
+      // Build open lower cylinder wall manually via partial LatheGeometry (outer & inner)
+      const lowerWall = new THREE.Mesh(
+        buildHollowLathe(lowerProfile, 0.11, 44, doorArc * 0.5, Math.PI * 2 - doorArc),
+        materials.iron
+      );
+      // Rotate so the opening faces +Z (camera front)
+      lowerWall.rotation.y = Math.PI * 0.5;
+      g.add(lowerWall);
+
+      // Solid circular floor slab inside ash chamber
+      const ashFloor = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.70, R * 0.72, 0.08, 40), materials.iron);
+      ashFloor.position.y = 0.04;
+      g.add(ashFloor);
+
+      // Arched clay lintel framing the top of the front air doorway
+      const archFrame = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.065, 12, 24, Math.PI), materials.iron);
+      archFrame.position.set(0, H * 0.30, R * 0.78);
+      g.add(archFrame);
+
+      // Upper firebox bowl (waist -> flared top rim)
+      const upperProfile = [
+        [R * 0.76, H * 0.42],
+        [R * 0.74, H * 0.52],
+        [R * 0.88, H * 0.72],
+        [R * 0.99, H * 0.86],
+        [R * 0.96, H * 0.90]
+      ];
+      const upperBowl = new THREE.Mesh(buildHollowLathe(upperProfile, 0.11, 52), materials.iron);
+      g.add(upperBowl);
+
+      // Perforated ceramic charcoal grate (sarangan) at the waist
+      const grateY = H * 0.53;
+      const grateDisk = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.68, R * 0.68, 0.07, 36), materials.iron);
+      grateDisk.position.y = grateY;
+      g.add(grateDisk);
+
+      // Grate air holes
+      const holePositions = [[0, 0]];
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        holePositions.push([Math.cos(a) * 0.34, Math.sin(a) * 0.34]);
+      }
+      holePositions.forEach(([hx, hz]) => {
+        const hMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.08, 16), materials.darkInside);
+        hMesh.position.set(hx, grateY + 0.005, hz);
+        g.add(hMesh);
+      });
+
+      // Authentic matte dark lump charcoal resting on the grate
+      const coalCoords = [
+        [-0.22, 0.14, 0.16], [0.24, 0.12, -0.14], [0.02, 0.16, 0.26],
+        [-0.18, 0.15, -0.24], [0.30, 0.11, 0.18], [-0.04, 0.22, -0.02],
+        [0.14, 0.18, 0.08], [-0.30, 0.10, -0.02]
+      ];
+      coalCoords.forEach(([cx, cy, cz], i) => {
+        const coal = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11 + (i % 3) * 0.03, 0), materials.charcoal);
+        coal.scale.set(1.25, 0.72, 0.95);
+        coal.position.set(cx, grateY + cy, cz);
+        coal.rotation.set(i * 0.7, i * 1.1, i * 0.4);
+        g.add(coal);
+      });
+
+      // 3 Sculpted pot-rest prongs (tungku) rising cleanly from rim
+      for (let i = 0; i < 3; i++) {
+        const angle = (i / 3) * Math.PI * 2 - Math.PI / 6;
+        const prong = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 6), materials.iron);
+        prong.scale.set(1.2, 1, 0.75);
+        prong.position.set(Math.cos(angle) * (R * 0.88), H * 0.95, Math.sin(angle) * (R * 0.88));
+        prong.rotation.y = -angle;
+        g.add(prong);
+      }
+
+      // 2 Side carrying lug handles
+      [-1, 1].forEach(side => {
+        const lug = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.055, 12, 24, Math.PI), materials.iron);
+        lug.position.set(side * (R * 0.89), H * 0.72, 0);
+        lug.rotation.z = side * -Math.PI * 0.5;
+        g.add(lug);
+      });
+
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // 5. PERIUK NASI (24 x 18 cm) — Globular smoked-clay pot, ear handles, interactive domed lid
+    function buildPeriuk(p) {
+      const g = new THREE.Group();
+      const H = p.h * 0.1; // 1.8 (including lid)
+      const bodyH = H * 0.78;
+      const R = (p.w * 0.5) * 0.1; // 1.2
+
+      const profile = [
+        [R * 0.48, 0],
+        [R * 0.84, bodyH * 0.18],
+        [R * 0.98, bodyH * 0.44],
+        [R * 0.94, bodyH * 0.68],
+        [R * 0.74, bodyH * 0.86],
+        [R * 0.80, bodyH * 0.96],
+        [R * 0.78, bodyH]
+      ];
+      const potBody = new THREE.Mesh(buildHollowLathe(profile, 0.08, 56), materials.smoke);
+      g.add(potBody);
+
+      // Dark interior floor
+      const innerBase = new THREE.Mesh(new THREE.CircleGeometry(R * 0.68, 36), materials.darkInside);
+      innerBase.rotation.x = -Math.PI / 2;
+      innerBase.position.y = 0.11;
+      g.add(innerBase);
+
+      // 2 Sculpted clay ear-handles (kuping)
+      [-1, 1].forEach(side => {
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.048, 12, 24, Math.PI), materials.smoke);
+        handle.position.set(side * (R * 0.88), bodyH * 0.66, 0);
+        handle.rotation.z = side * -Math.PI * 0.5;
+        g.add(handle);
+      });
+
+      // Fitted Domed Ceramic Lid with Knob (animated open/close via HUD)
+      const lidGroup = new THREE.Group();
+      lidGroup.position.y = bodyH - 0.02;
+      const lidPts = [
+        new THREE.Vector2(0.001, 0.28),
+        new THREE.Vector2(R * 0.30, 0.24),
+        new THREE.Vector2(R * 0.58, 0.15),
+        new THREE.Vector2(R * 0.76, 0.04),
+        new THREE.Vector2(R * 0.79, 0.0),
+        new THREE.Vector2(R * 0.73, -0.05),
+        new THREE.Vector2(R * 0.69, 0.0),
+        new THREE.Vector2(R * 0.52, 0.09),
+        new THREE.Vector2(0.001, 0.20)
+      ];
+      const lidMesh = new THREE.Mesh(new THREE.LatheGeometry(lidPts, 48), materials.smoke);
+      lidGroup.add(lidMesh);
+
+      const knobStem = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.10, 0.12, 24), materials.smoke);
+      knobStem.position.y = 0.30;
+      lidGroup.add(knobStem);
+
+      const knobTop = new THREE.Mesh(new THREE.SphereGeometry(0.115, 24, 16), materials.smoke);
+      knobTop.scale.set(1.15, 0.78, 1.15);
+      knobTop.position.y = 0.37;
+      lidGroup.add(knobTop);
+
+      g.add(lidGroup);
+      g.userData.lidGroup = lidGroup;
+      g.userData.lidClosedY = bodyH - 0.02;
+
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // 6. CELENGAN AYAM (18 x 16 cm) — Authentic Sculpted Celadon Rooster Piggy Bank
+    function buildCelenganAyam(p) {
+      const g = new THREE.Group();
+      // Scaled to match ~18cm length x 16cm height (1.8 x 1.6 units)
+
+      // Unglazed stoneware oval base ring so rooster sits steadily
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.54, 0.12, 36), materials.rawFoot);
+      foot.scale.set(1.24, 1, 0.88);
+      foot.position.set(0.02, 0.06, 0);
+      g.add(foot);
+
+      // Plump chicken torso (ellipsoid sculpted smoothly)
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.62, 40, 32), materials.celadon);
+      body.scale.set(1.22, 0.88, 0.86);
+      body.position.set(0.02, 0.58, 0);
+      g.add(body);
+
+      // Broad rounded chest breast blending into neck
+      const chest = new THREE.Mesh(new THREE.SphereGeometry(0.46, 32, 24), materials.celadon);
+      chest.scale.set(0.95, 1.05, 0.88);
+      chest.position.set(-0.46, 0.72, 0);
+      g.add(chest);
+
+      // Graceful curved neck
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.34, 0.52, 28), materials.celadon);
+      neck.position.set(-0.56, 1.02, 0);
+      neck.rotation.z = 0.18;
+      g.add(neck);
+
+      // Sculpted chicken head
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 28, 24), materials.celadon);
+      head.scale.set(1.12, 1.0, 0.94);
+      head.position.set(-0.62, 1.28, 0);
+      g.add(head);
+
+      // Pointed ceramic beak
+      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.24, 16), materials.combClay);
+      beak.rotation.z = Math.PI * 0.55;
+      beak.position.set(-0.88, 1.24, 0);
+      g.add(beak);
+
+      // 4-lobed rooster comb (jengger) along top of head
+      const combOffsets = [
+        [-0.72, 1.49, 0.068],
+        [-0.63, 1.54, 0.082],
+        [-0.53, 1.53, 0.078],
+        [-0.44, 1.48, 0.064]
+      ];
+      combOffsets.forEach(([cx, cy, cr]) => {
+        const lobe = new THREE.Mesh(new THREE.SphereGeometry(cr, 18, 16), materials.combClay);
+        lobe.scale.set(1.0, 1.35, 0.48);
+        lobe.position.set(cx, cy, 0);
+        g.add(lobe);
+      });
+
+      // Twin wattles (pial) under beak
+      [-0.06, 0.06].forEach(wz => {
+        const wattle = new THREE.Mesh(new THREE.SphereGeometry(0.062, 14, 12), materials.combClay);
+        wattle.scale.set(0.85, 1.35, 0.65);
+        wattle.position.set(-0.74, 1.11, wz);
+        g.add(wattle);
+      });
+
+      // Subtle dark-glazed bead eyes
+      [-0.19, 0.19].forEach(ez => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), materials.darkInside);
+        eye.position.set(-0.71, 1.33, ez);
+        g.add(eye);
+      });
+
+      // Sculpted layered folded wings hugging left and right flanks
+      [-1, 1].forEach(side => {
+        const wingGroup = new THREE.Group();
+        const wingMain = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 20), materials.celadon);
+        wingMain.scale.set(1.22, 0.64, 0.24);
+        wingGroup.add(wingMain);
+
+        // Subtle wing feather relief ridge
+        const wingRidge = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 16), materials.combClay);
+        wingRidge.scale.set(1.18, 0.42, 0.16);
+        wingRidge.position.set(0.08, -0.06, side * 0.05);
+        wingGroup.add(wingRidge);
+
+        wingGroup.position.set(0.04, 0.60, side * 0.49);
+        wingGroup.rotation.y = side * -0.14;
+        wingGroup.rotation.z = -0.12;
+        g.add(wingGroup);
+      });
+
+      // Upright sculpted fanned rooster tail feathers (ekor)
+      const tailAngles = [-0.28, -0.08, 0.12, 0.30];
+      tailAngles.forEach((ta, i) => {
+        const feather = new THREE.Mesh(new THREE.SphereGeometry(0.28 - i * 0.015, 22, 18), materials.celadon);
+        feather.scale.set(0.55, 1.55, 0.24);
+        feather.position.set(0.68 + i * 0.05, 0.96 - i * 0.05, 0);
+        feather.rotation.z = -0.35 - ta;
+        g.add(feather);
+      });
+
+      // Recessed dark coin slot (celah koin) centered on the back
+      const slotBezel = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.03, 0.085), materials.combClay);
+      slotBezel.position.set(0.08, 1.11, 0);
+      g.add(slotBezel);
+
+      const coinSlot = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.04, 0.042), materials.darkInside);
+      coinSlot.position.set(0.08, 1.115, 0);
+      g.add(coinSlot);
+
+      // Slight graceful angle facing camera three-quarter front
+      g.rotation.y = 0.35;
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // 7. VAS LEHER PANJANG (20 x 40 cm)
+    function buildVas(p) {
+      const g = new THREE.Group();
+      const H = p.h * 0.1; // 4.0
+      const R = (p.w * 0.5) * 0.1; // 1.0
+
+      // Unglazed stoneware foot ring
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.41, R * 0.39, 0.09, 48), materials.rawFoot);
+      foot.position.y = 0.045;
+      g.add(foot);
+
+      const profile = [
+        [R * 0.41, 0.08],
+        [R * 0.66, H * 0.14],
+        [R * 0.92, H * 0.30],
+        [R * 0.84, H * 0.44],
+        [R * 0.44, H * 0.64],
+        [R * 0.28, H * 0.78],
+        [R * 0.27, H * 0.92],
+        [R * 0.39, H * 0.985],
+        [R * 0.38, H]
+      ];
+      const vase = new THREE.Mesh(buildHollowLathe(profile, 0.055, 60), materials.ash);
+      g.add(vase);
+
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // 8. MANGKUK SAYUR (16 x 8 cm)
+    function buildMangkuk(p) {
+      const g = new THREE.Group();
+      const H = p.h * 0.1; // 0.8
+      const R = (p.w * 0.5) * 0.1; // 0.8
+
+      // Unglazed stoneware foot ring
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(R * 0.40, R * 0.38, 0.10, 44), materials.rawFoot);
+      foot.position.y = 0.05;
+      g.add(foot);
+
+      const profile = [
+        [R * 0.40, 0.09],
+        [R * 0.58, H * 0.24],
+        [R * 0.82, H * 0.52],
+        [R * 0.96, H * 0.82],
+        [R * 1.0, H]
+      ];
+      const bowl = new THREE.Mesh(buildHollowLathe(profile, 0.06, 56), materials.celadon);
+      g.add(bowl);
+
+      tagInteractive(g, p.id);
+      return g;
+    }
+
+    // Instantiate all 8 authentic pottery models
+    const builders = {
+      kendi: buildKendi,
+      cobek: buildCobek,
+      pot: buildPot,
+      anglo: buildAnglo,
+      periuk: buildPeriuk,
+      celengan: buildCelenganAyam,
+      vas: buildVas,
+      mangkuk: buildMangkuk
+    };
+
+    P.forEach(p => {
+      const mesh = builders[p.id](p);
+      mesh.visible = false;
+      scene.add(mesh);
+      potteryMeshes[p.id] = mesh;
+    });
+
+    // --- 3D DIMENSION CALIPER LINES (cm) ---
+    const dimGroup = new THREE.Group();
+    const dimMat = new THREE.LineBasicMaterial({ color: 0x2f5d4c, transparent: true, opacity: 0.78 });
+    const hLineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const wLineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+    const hLine = new THREE.Line(hLineGeo, dimMat);
+    const wLine = new THREE.Line(wLineGeo, dimMat);
+    dimGroup.add(hLine, wLine);
+    scene.add(dimGroup);
+
+    const dimHeightPos = new THREE.Vector3();
+    const dimWidthPos = new THREE.Vector3();
+
+    function updateDimGeometry() {
+      const p = P.find(x => x.id === sel);
+      if (!p) return;
+      const H = p.h * 0.1;
+      const R = (p.w * 0.5) * 0.1;
+      const xOff = R + 0.36;
+
+      hLine.geometry.setFromPoints([
+        new THREE.Vector3(xOff, 0, 0),
+        new THREE.Vector3(xOff, H, 0)
+      ]);
+      wLine.geometry.setFromPoints([
+        new THREE.Vector3(-R, 0.04, R + 0.34),
+        new THREE.Vector3(R, 0.04, R + 0.34)
+      ]);
+
+      dimHeightPos.set(xOff + 0.12, H * 0.5, 0);
+      dimWidthPos.set(0, 0.04, R + 0.52);
+
+      $("dimHeightTag").textContent = `T ${p.h} cm`;
+      $("dimWidthTag").textContent = `Ø ${p.w} cm`;
+    }
+
+    // --- CAMERA ORBIT & SCENE SYNC ---
+    const targetCam = { radius: 6.4, theta: 0.45, phi: 1.18, lookX: 0, lookY: 1.1, lookZ: 0 };
+    const curCam = { radius: 6.4, theta: 0.45, phi: 1.18, lookX: 0, lookY: 1.1, lookZ: 0 };
+
+    window.nudgeThreeZoom = function(delta) {
+      targetCam.radius = Math.max(2.6, Math.min(18.0, targetCam.radius + delta));
+    };
+
+    window.syncThreeDims = function() {
+      const visible = showDims && viewMode === "inspect";
+      dimGroup.visible = visible;
+      $("dimHeightTag").classList.toggle("visible", visible);
+      $("dimWidthTag").classList.toggle("visible", visible);
+    };
+
+    window.syncThreeScene = function() {
+      const list = getFilteredList();
+      P.forEach(p => {
+        potteryMeshes[p.id].visible = false;
+      });
+
+      if (viewMode === "inspect") {
+        turntableGroup.visible = true;
+        shelfGroup.visible = false;
+
+        const p = P.find(x => x.id === sel);
+        if (p) {
+          const m = potteryMeshes[p.id];
+          m.visible = true;
+          m.position.set(0, 0, 0);
+
+          const maxDim = Math.max(p.w, p.h) * 0.1;
+          targetCam.radius = Math.max(3.8, maxDim * 2.15 + 1.3);
+          targetCam.phi = 1.16;
+          targetCam.lookX = 0;
+          targetCam.lookY = (p.h * 0.1) * 0.48;
+          targetCam.lookZ = 0;
+          updateDimGeometry();
+        }
+      } else {
+        // Rak Skala Asli 3D — Arrange filtered items at true relative cm scale
+        turntableGroup.visible = false;
+        shelfGroup.visible = true;
+
+        const gap = 0.55;
+        const widths = list.map(p => p.w * 0.1);
+        const totalW = widths.reduce((a, b) => a + b, 0) + gap * Math.max(0, list.length - 1);
+        let cursor = -totalW * 0.5;
+        let selX = 0;
+        let selR = 0.9;
+
+        list.forEach((p, idx) => {
+          const w = widths[idx];
+          const x = cursor + w * 0.5;
+          cursor += w + gap;
+
+          const m = potteryMeshes[p.id];
+          m.visible = true;
+          m.position.set(x, 0, 0);
+          m.rotation.y = p.id === "celengan" ? 0.35 : 0;
+
+          if (p.id === sel) {
+            selX = x;
+            selR = Math.max(0.75, w * 0.56);
+          }
+        });
+
+        highlightRing.position.set(selX, 0.008, 0);
+        highlightRing.scale.setScalar(selR);
+
+        targetCam.radius = Math.max(7.2, totalW * 0.85 + 2.8);
+        targetCam.theta = 0.08;
+        targetCam.phi = 1.24;
+        targetCam.lookX = selX * 0.32;
+        targetCam.lookY = 1.15;
+        targetCam.lookZ = 0;
+      }
+
+      window.syncThreeDims();
+    };
+
+    window.updateThreeTheme = function(theme) {
+      isDarkTheme = (theme === "dark");
+      scene.background = new THREE.Color(isDarkTheme ? 0x1d1a18 : 0xdcd8ce);
+      dimMat.color.setHex(isDarkTheme ? 0x8db8a5 : 0x2f5d4c);
+      highlightRing.material.color.setHex(isDarkTheme ? 0x8db8a5 : 0x2f5d4c);
+    };
+
+    // --- POINTER ORBIT, ZOOM & 3D RAYCAST CLICK ---
+    const raycaster = new THREE.Raycaster();
+    const pointerNDC = new THREE.Vector2();
+    let isDragging = false;
+    let movedDist = 0;
+    let prevX = 0;
+    let prevY = 0;
+
+    viewport.addEventListener("pointerdown", e => {
+      isDragging = true;
+      movedDist = 0;
+      prevX = e.clientX;
+      prevY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", e => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevX;
+      const dy = e.clientY - prevY;
+      movedDist += Math.hypot(dx, dy);
+      prevX = e.clientX;
+      prevY = e.clientY;
+
+      targetCam.theta -= dx * 0.0085;
+      targetCam.phi = Math.max(0.42, Math.min(1.48, targetCam.phi - dy * 0.0065));
+    }, { passive: true });
+
+    window.addEventListener("pointerup", e => {
+      if (!isDragging) return;
+      isDragging = false;
+
+      // Click selection directly on 3D shelf objects
+      if (movedDist < 6 && viewMode === "shelf") {
+        const rect = viewport.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointerNDC, camera);
+          const visibleHits = interactiveObjects.filter(o => {
+            const root = potteryMeshes[o.userData.productId];
+            return root && root.visible;
+          });
+          const hits = raycaster.intersectObjects(visibleHits, false);
+          if (hits.length > 0 && hits[0].object.userData.productId) {
+            selectProduct(hits[0].object.userData.productId);
+          }
+        }
+      }
+    });
+
+    viewport.addEventListener("wheel", e => {
+      e.preventDefault();
+      window.nudgeThreeZoom(e.deltaY * 0.0045);
+    }, { passive: false });
+
+    function handleResize() {
+      const w = viewport.clientWidth;
+      const h = viewport.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener("resize", handleResize);
+
+    // Sync initial scene
+    window.syncThreeScene();
+
+    // --- ANIMATION LOOP ---
+    const lookVec = new THREE.Vector3();
+    const projVec = new THREE.Vector3();
+
+    function projectToOverlay(worldPos, el) {
+      projVec.copy(worldPos).project(camera);
+      const x = (projVec.x * 0.5 + 0.5) * viewport.clientWidth;
+      const y = (-projVec.y * 0.5 + 0.5) * viewport.clientHeight;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (viewMode === "inspect" && autoSpin && !isDragging) {
+        targetCam.theta += 0.0042;
+      }
+
+      // Smooth damped camera interpolation
+      curCam.radius += (targetCam.radius - curCam.radius) * 0.09;
+      curCam.theta += (targetCam.theta - curCam.theta) * 0.1;
+      curCam.phi += (targetCam.phi - curCam.phi) * 0.1;
+      curCam.lookX += (targetCam.lookX - curCam.lookX) * 0.09;
+      curCam.lookY += (targetCam.lookY - curCam.lookY) * 0.09;
+      curCam.lookZ += (targetCam.lookZ - curCam.lookZ) * 0.09;
+
+      camera.position.x = curCam.lookX + curCam.radius * Math.sin(curCam.phi) * Math.sin(curCam.theta);
+      camera.position.y = curCam.lookY + curCam.radius * Math.cos(curCam.phi);
+      camera.position.z = curCam.lookZ + curCam.radius * Math.sin(curCam.phi) * Math.cos(curCam.theta);
+
+      lookVec.set(curCam.lookX, curCam.lookY, curCam.lookZ);
+      camera.lookAt(lookVec);
+
+      // Smooth lid open/close animation for Periuk Nasi
+      const periuk = potteryMeshes.periuk;
+      if (periuk && periuk.userData.lidGroup) {
+        const lid = periuk.userData.lidGroup;
+        const openNow = (periukLidOpen && viewMode === "inspect" && sel === "periuk");
+        const targetY = periuk.userData.lidClosedY + (openNow ? 0.62 : 0);
+        const targetX = openNow ? 0.36 : 0;
+        const targetRotZ = openNow ? -0.44 : 0;
+        lid.position.y += (targetY - lid.position.y) * 0.12;
+        lid.position.x += (targetX - lid.position.x) * 0.12;
+        lid.rotation.z += (targetRotZ - lid.rotation.z) * 0.12;
+      }
+
+      // Update projected cm tags in Inspect mode
+      if (showDims && viewMode === "inspect") {
+        projectToOverlay(dimHeightPos, $("dimHeightTag"));
+        projectToOverlay(dimWidthPos, $("dimWidthTag"));
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  } catch (err) {
+    console.warn("Galeri 3D tidak dapat dimuat:", err);
+  }
+}
+
+// =========================================================================
+// 7. BOOTSTRAP ON WINDOW LOAD
+// =========================================================================
+drawFilters();
+drawShelf();
+drawCart();
+
+window.addEventListener("load", () => {
+  // Selalu mulai dengan tema terang saat halaman pertama kali dibuka
+  applyTheme("light");
+  initPottery3D();
+});
 </script>
 </body>
 </html>
