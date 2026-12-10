@@ -1,7 +1,47 @@
-🏺 Gerabah Sendang – Kasongan, Bantul (Galeri & Toko Keramik 3D)Website galeri dan toko katalog 3D interaktif untuk kerajinan gerabah buatan tangan dari Dusun Kajen, Kasongan, Bantul, Yogyakarta. Dibangun dalam satu file HTML mandiri menggunakan Three.js (WebGL) dengan skala ukuran sentimeter asli, material keramik PBR prosedural, serta alur pemesanan keranjang langsung ke WhatsApp.🌐 Live Demo: https://web-gerabahku-3d.netlify.app/✨ Fitur UtamaStudio Galeri 3D Interaktif (Three.js r128):Mode Inspeksi 3D: Menampilkan gerabah pilihan di atas meja putar kayu jati dan batu kapur dengan kontrol putar 360°, zoom, tombol Putar Otomatis, serta proyeksi Garis Ukuran (cm) untuk tinggi (T) dan diameter (Ø).Mode Rak Skala Asli 3D: Menjajarkan seluruh gerabah sesuai hasil filter pada rak kayu jati dengan perbandingan ukuran nyata (1 unit = 10 cm) yang dapat diklik langsung di ruang 3D (raycasting).3 Preset Pencahayaan Studio: Cahaya Pagi, Tungku Sore, dan Galeri yang didukung refleksi softbox (PMREMGenerator) dan ACES Filmic Tone Mapping.Interaksi Khusus Periuk Nasi: Tombol Buka Tutup untuk menganimasikan tutup kubah periuk terbuka dan tertutup di mode Inspeksi 3D.8 Model 3D & Siluet 2D Autentik: Setiap gerabah dipahat sesuai bentuk nyatanya—bukan sekadar bentuk generik—mulai dari celengan ayam utuh hingga anglo arang berlubang angin.Tekstur Keramik PBR Prosedural: Tanah liat merah (guratan meja putar), tanah liat asap hitam, tanah tahan api, glasir celadon dengan craquelure, hingga glasir abu kayu—semuanya digenerate langsung lewat HTML5 Canvas tanpa membutuhkan file tekstur eksternal.Rak Siluet 2D Proporsional & Filter Fungsi: Filter cepat menurut kategori (Semua, Dapur, Taman, Hiasan) serta navigasi cepat menggunakan tombol panah keyboard (← / →).Tema Terang Default + Mode Gelap: Langsung tampil dalam mode Terang saat halaman dibuka, lengkap dengan tombol pengubah ke mode Gelap di header yang otomatis menyesuaikan warna panggung 3D.Keranjang Belanja & Checkout WhatsApp: Laci keranjang (drawer) aksesibel dengan pengaturan jumlah barang, subtotal otomatis, formulir nama & alamat penerima, serta format pesan pesanan siap kirim ke WhatsApp.🗂️ Katalog Produk (Skala Asli)NoNama GerabahKategoriUkuran (Ø × T)Bahan / FinishingHargaDetail Model 3D1Kendi JawaDapur18 × 27 cmTanah liat merah, bakar biasaRp85.000Badan kendi berongga, cincin leher, dan cerat miring2Cobek BulatDapur22 × 8 cmTanah liat hitam, diasapRp55.000Mangkuk cobek tebal lengkap dengan ulekan (muntu)3Pot Tanam LurikTaman26 × 30 cmTanah liat merah, guratan tanganRp120.000Guratan lurik melingkar, bibir pot, & lubang drainase4Anglo ArangDapur24 × 24 cmTanah liat tahan apiRp95.000Pintu angin melengkung, sarangan arang, bongkahan arang, 3 tungku, & pegangan5Periuk NasiDapur24 × 18 cmTanah liat hitam, diasapRp105.0002 kuping pegangan & tutup kubah animasi buka-tutup6Celengan AyamHiasan18 × 16 cmGlasir celadonRp35.000Pahatan ayam utuh (jengger, pial, paruh, sayap, ekor kipas, & celah koin)7Vas Leher PanjangHiasan20 × 40 cmGlasir abu, bakar dua kaliRp175.000Leher jenjang, kaki tanah mentah, & kilau glasir abu8Mangkuk SayurDapur16 × 8 cmGlasir celadon, aman untuk makananRp45.000Mangkuk berdinding tebal dengan kaki tanah liat mentah🛠️ Teknologi yang DigunakanHTML5 & CSS3: Layout responsif (CSS Grid & Flexbox), CSS Custom Properties, dukungan safe-area perangkat seluler, serta prefers-reduced-motion.Vanilla JavaScript: Manajemen state katalog, filter, keranjang belanja, toast notification, dan integrasi tautan WhatsApp.Three.js (r128 via CDN): Rendering WebGL, LatheGeometry berdinding tebal, material PBR (MeshStandardMaterial), bayangan lembut (PCFSoftShadowMap), dan proyeksi label dimensi 3D ke layar 2D.Tipografi: Bricolage Grotesque & Literata melalui Google Fonts.🚀 Cara Menjalankan Secara LokalKarena seluruh kode (HTML, CSS, JS, dan mesin 3D) berada dalam satu file tunggal, tidak diperlukan proses instalasi dependency atau build tools:Unduh atau salin file gerabah-sendang-3d.html.Klik dua kali file tersebut untuk membukanya langsung di peramban modern (Chrome, Edge, Firefox, atau Safari), atau jalankan dengan local server:# Menggunakan Python 3
+# Gerabah Sendang – Kasongan, Bantul (Galeri & Toko Keramik 3D)
+
+Katalog sekaligus galeri 3D interaktif untuk kerajinan gerabah buatan tangan dari Dusun Kajen, Kasongan, Bantul, Yogyakarta. Seluruh halaman dibangun dalam satu file HTML mandiri berbasis Three.js (WebGL) dengan skala ukuran sentimeter asli, material PBR prosedural, serta pemesanan keranjang yang langsung terhubung ke WhatsApp.
+
+Demo: https://web-gerabahku-3d.netlify.app/
+
+## Fitur Utama
+
+- **Studio Galeri 3D Interaktif (Three.js r128)**
+  - **Mode Inspeksi 3D:** Menampilkan gerabah di atas meja putar kayu jati dan batu kapur lengkap dengan kontrol putar 360°, zoom, tombol putar otomatis, serta garis ukur tinggi (`T`) dan diameter (`Ø`) dalam sentimeter.
+  - **Mode Rak Skala Asli 3D:** Menjajarkan seluruh gerabah pada rak kayu jati sesuai perbandingan ukuran aslinya (`1 unit = 10 cm`). Setiap model dapat diklik langsung di ruang 3D menggunakan *raycasting*.
+  - **3 Preset Pencahayaan Studio:** Pilihan pencahayaan *Cahaya Pagi*, *Tungku Sore*, dan *Galeri* dengan pantulan softbox (`PMREMGenerator`) serta *ACES Filmic Tone Mapping*.
+  - **Animasi Tutup Periuk Nasi:** Tombol buka-tutup untuk menggerakkan tutup kubah periuk secara langsung pada mode Inspeksi 3D.
+- **8 Model 3D & Siluet 2D Proporsional:** Setiap item dibentuk sesuai kontur aslinya—mulai dari celengan ayam utuh hingga anglo arang berlubang angin—disertai filter kategori (*Semua*, *Dapur*, *Taman*, *Hiasan*) dan navigasi tombol panah keyboard (`←` / `→`).
+- **Tekstur Keramik PBR Prosedural:** Tekstur tanah liat merah bergurat, tanah liat asap hitam, tanah tahan api, glasir celadon dengan efek *craquelure*, hingga glasir abu kayu di-render langsung lewat HTML5 Canvas tanpa file tekstur eksternal.
+- **Tema Terang & Gelap:** Terbuka dalam tema terang secara default dengan tombol pengalih ke mode gelap di header yang otomatis menyesuaikan warna latar panggung 3D.
+- **Keranjang Belanja & Checkout WhatsApp:** Laci keranjang dengan pengaturan jumlah barang, kalkulasi subtotal otomatis, formulir penerima, dan format pesan siap kirim ke WhatsApp.
+
+## Katalog Produk (Skala Asli)
+
+| No | Nama Gerabah | Kategori | Ukuran (Ø × T) | Bahan / Finishing | Harga | Detail Model 3D |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Kendi Jawa | Dapur | 18 × 27 cm | Tanah liat merah, bakar biasa | Rp85.000 | Badan kendi berongga, cincin leher, dan cerat miring |
+| 2 | Cobek Bulat | Dapur | 22 × 8 cm | Tanah liat hitam, diasap | Rp55.000 | Mangkuk cobek tebal lengkap dengan ulekan (muntu) |
+| 3 | Pot Tanam Lurik | Taman | 26 × 30 cm | Tanah liat merah, guratan tangan | Rp120.000 | Guratan lurik melingkar, bibir pot, dan lubang drainase |
+| 4 | Anglo Arang | Dapur | 24 × 24 cm | Tanah liat tahan api | Rp95.000 | Pintu angin melengkung, sarangan arang, bongkahan arang, 3 tungku, dan pegangan |
+| 5 | Periuk Nasi | Dapur | 24 × 18 cm | Tanah liat hitam, diasap | Rp105.000 | 2 kuping pegangan dan tutup kubah animasi buka-tutup |
+| 6 | Celengan Ayam | Hiasan | 18 × 16 cm | Glasir celadon | Rp35.000 | Pahatan ayam utuh (jengger, pial, paruh, sayap, ekor kipas, dan celah koin) |
+| 7 | Vas Leher Panjang | Hiasan | 20 × 40 cm | Glasir abu, bakar dua kali | Rp175.000 | Leher jenjang, kaki tanah mentah, dan kilau glasir abu |
+| 8 | Mangkuk Sayur | Dapur | 16 × 8 cm | Glasir celadon, aman untuk makanan | Rp45.000 | Mangkuk berdinding tebal dengan kaki tanah liat mentah |
+
+## Teknologi
+
+- **HTML5 & CSS3:** CSS Grid, Flexbox, Custom Properties, *safe-area* layar ponsel, dan dukungan `prefers-reduced-motion`.
+- **Vanilla JavaScript:** Manajemen state katalog, filter kategori, keranjang belanja, notifikasi *toast*, dan generator tautan WhatsApp.
+- **Three.js (r128 via CDN):** WebGL rendering, `LatheGeometry` berdinding tebal, `MeshStandardMaterial` (PBR), `PCFSoftShadowMap`, serta proyeksi label dimensi 3D ke koordinat layar 2D.
+- **Font:** Bricolage Grotesque & Literata (Google Fonts).
+
+## Menjalankan Secara Lokal
+
+Seluruh kode HTML, CSS, JavaScript, dan aset 3D berada dalam satu file sehingga tidak memerlukan proses instalasi *dependency* atau *build tools*:
+
+1. Unduh atau salin file `gerabah-sendang-3d.html`.
+2. Buka langsung di browser modern (Chrome, Edge, Firefox, atau Safari), atau jalankan server lokal:
+
+```bash
 python -m http.server 8000
-Pastikan koneksi internet aktif saat membuka halaman agar CDN Three.js dan Google Fonts dapat dimuat dengan sempurna.Deploy ke NetlifyUbah nama file gerabah-sendang-3d.html menjadi index.html.Masukkan ke dalam satu folder, lalu unggah (drag & drop) folder tersebut ke dashboard Netlify Drop atau hubungkan melalui repositori Git.⚙️ Kustomisasi CepatSeluruh konfigurasi utama berada di bagian <script> dalam file gerabah-sendang-3d.html:Mengganti Nomor WhatsApp Toko:
-Ubah nilai konstanta WA (gunakan format kode negara 62 tanpa tanda + atau 0 di depan):const WA = "6281234567890";
-Mengubah Data Harga, Ukuran, atau Deskripsi Produk:
-Sesuaikan objek di dalam array P (n untuk nama, w lebar cm, h tinggi cm, p harga dalam Rupiah, t bahan, d deskripsi).Menyesuaikan Tema Bawaan:
-Secara bawaan, <html lang="id" data-theme="light"> dan fungsi applyTheme("light") mengaktifkan mode terang saat halaman pertama dibuka.🎮 Panduan Kontrol InteraktifAksiDesktopLayar Sentuh (HP/Tablet)Putar sudut pandang 3DKlik & geser di area panggung 3DSentuh & geser horizontalPerbesar / Perkecil (Zoom)Gulir roda mouse atau tombol − / +Tombol − / + di sudut kanan bawahPilih gerabah di Rak 3DKlik langsung pada model gerabahKetuk langsung pada model gerabahBerpindah antar gerabahTombol panah ← / → di keyboardKetuk tombol ← / → atau siluet rakTutup laci keranjangTombol ×, area gelap, atau EscKetuk tombol × atau area di luar laci📍 Informasi TokoGerabah SendangDusun Kajen, Kasongan, Bantul, YogyakartaBuka setiap hari: 08.00 – 16.00 WIBDemo Online: https://web-gerabahku-3d.netlify.app/
